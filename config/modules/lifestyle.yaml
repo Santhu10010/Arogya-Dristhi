@@ -1,0 +1,197 @@
+module:
+  domain_key: lifestyle
+  display_name: Lifestyle
+  status: in_progress
+evidence_gate:
+  active: true
+  requirements:
+  - Standalone lifestyle outcome definition (not derived from other domains)
+  - Suitable labeled dataset with target provenance
+  - Label not leaked from model inputs
+  - Leakage-safe evaluation protocol
+  - Documented population and collection period
+  blocking_reason: "The model is available only as an academic behavior demonstration. Independent NHANES 2013-2014 performance is weak (ROC-AUC 0.5347; recall 0.1181), so its output must not be treated as a reliable individual estimate or health-risk score."
+target:
+  name: Sleep insufficiency (< 7 hours per night)
+  definition: Binary classification of usual weekday/workday sleep duration < 7
+    hours per night, as self-reported in NHANES 2021-2023 (SLD012). SLD012 records
+    the number of hours of usual sleep on weekdays/workdays, not an average across
+    all nights. This is a recorded-status classification, not a prospective sleep
+    health outcome.
+  positive_class: Sleep insufficiency (< 7 hours/night)
+  eligible_population: Adults aged 18 and older in NHANES 2021-2023 cycle.
+  intended_use: Sleep-habits learning information only; personal estimates are unavailable.
+dataset:
+  source_name: CDC National Center for Health Statistics (NCHS)
+  dataset_name: National Health and Nutrition Examination Survey (NHANES) 2021-2023
+  dataset_version: "Development: NHANES 2021-2023; external evaluation: NHANES 2013-2014"
+  license_name: Public Domain (US Government)
+  access_notes: Publicly available via CDC/NCHS XPT files.
+  cohort_description: Adult cohort with demographic, sleep, physical activity, and smoking attributes.
+  collection_start: '2021-08-01'
+  collection_end: '2023-08-31'
+  record_count: 8040
+  provenance_status: verified
+features:
+  schema_version: '1.0'
+  items:
+  - feature_key: age
+    display_label: Age
+    data_type: integer
+    unit: years
+    required: true
+    minimum_value: 18
+    maximum_value: 80
+    allowed_values: []
+    description: Age in years.
+    display_order: 1
+  - feature_key: sex
+    display_label: Biological Sex
+    data_type: category
+    unit: null
+    required: true
+    minimum_value: null
+    maximum_value: null
+    allowed_values:
+    - 0
+    - 1
+    description: Biological sex (0 = female, 1 = male).
+    display_order: 2
+  - feature_key: moderate_activity_minutes_week
+    display_label: Moderate Leisure Activity
+    data_type: integer
+    unit: minutes/week
+    required: true
+    minimum_value: 0
+    maximum_value: 2000
+    allowed_values: []
+    description: Self-reported moderate leisure physical activity minutes per week.
+    display_order: 3
+  - feature_key: vigorous_activity_minutes_week
+    display_label: Vigorous Leisure Activity
+    data_type: integer
+    unit: minutes/week
+    required: true
+    minimum_value: 0
+    maximum_value: 2000
+    allowed_values: []
+    description: Self-reported vigorous leisure physical activity minutes per week.
+    display_order: 4
+  - feature_key: sedentary_minutes_day
+    display_label: Sedentary Time
+    data_type: integer
+    unit: minutes/day
+    required: true
+    minimum_value: 0
+    maximum_value: 1440
+    allowed_values: []
+    description: Self-reported total minutes spent sitting or reclining per day.
+    display_order: 5
+  - feature_key: current_smoker
+    display_label: Current Smoking Status
+    data_type: category
+    unit: null
+    required: true
+    minimum_value: null
+    maximum_value: null
+    allowed_values:
+    - 0
+    - 1
+    description: Current cigarette smoking status (0 = non-smoker, 1 = current smoker).
+    display_order: 6
+model:
+  version: 1.1.0
+  status: in_progress
+  algorithm_name: RandomForestClassifier
+  preprocessing_summary: Median imputation and standard scaling fitted strictly within training folds.
+  threshold_value: 0.4837235072999047
+  output_kind: score
+  probability_calibrated: false
+  calibration_summary: Uncalibrated classifier probabilities; reported as uncalibrated model score.
+  artifact_uri: lifestyle/v1.1.0/model_pipeline.joblib
+  artifact_sha256: a14cc6922b1e7f8b91c420b850664c6744614012d0f2ae7ed19b43ae745290f2
+  trained_at: '2026-11-14'
+  published_at: '2026-11-14'
+evaluations:
+- version: 1.1.0
+  evaluation_stage: external_test
+  evaluation_label: "Independent NHANES 2013-2014 external cohort; raw unweighted metrics, not population estimates"
+  evaluated_at: '2026-11-14'
+  train_samples: 6432
+  val_samples: 804
+  test_samples: 6104
+  sample_count: 6104
+  split_seed: 42
+  split_description: "Candidate selection and threshold selection used five-fold out-of-fold scores from the original 70% NHANES 2021-2023 training partition only. The original 20% test split was excluded. The original 10% validation partition was added to final model fitting. NHANES 2013-2014 was held out for one external evaluation."
+  metrics_status: generated
+  threshold: 0.4837235072999047
+  confusion_matrix:
+    tn: 3422
+    fp: 388
+    fn: 2023
+    tp: 271
+  precision: 0.4112
+  specificity: 0.8982
+  f1: 0.1835
+  roc_auc: 0.5347
+  accuracy: 0.6050
+  recall: 0.1181
+  brier_score: 0.2357
+  roc_auc_ci: [0.5202, 0.5491]
+  recall_ci: [0.1060, 0.1320]
+  metrics:
+  - metric_key: accuracy
+    metric_value: 0.6050
+  - metric_key: precision
+    metric_value: 0.4112
+  - metric_key: recall
+    metric_value: 0.1181
+  - metric_key: specificity
+    metric_value: 0.8982
+  - metric_key: f1
+    metric_value: 0.1835
+  - metric_key: roc_auc
+    metric_value: 0.5347
+  - metric_key: brier_score
+    metric_value: 0.2357
+  metrics_notes: "External target uses NHANES 2013-2014 SLD010H (usual sleep hours on weekdays/workdays); development target uses NHANES 2021-2023 SLD012. Metrics are unweighted raw-sample estimates, not population estimates."
+- version: 1.0.0
+  evaluated_at: '2026-11-10'
+  train_samples: 5628
+  val_samples: 804
+  test_samples: 1608
+  roc_auc: 0.5976
+  recall: 0.0059
+  accuracy: 0.7892
+  brier_score: 0.1635
+  metrics_notes: "All reported metrics are unweighted raw-sample estimates. Physical-activity inputs are self-reported (NHANES interview data) and the metrics are not population-weighted; they should not be described as population-weighted estimates."
+release:
+  latest_review_decision: in_review
+  review_rationale: "Approved only as a local academic demonstration of model behavior, with the weak external performance displayed before input and beside every result. The v1.1.0 external evaluation (ROC-AUC 0.5347, recall 0.1181, specificity 0.8982) does not support a reliable individual estimate or any health-risk claim. No clinical use is approved."
+  performance_assessment:
+    adequate_for_individual_estimates: false
+    local_academic_demo_only: true
+  evidence_checklist:
+    standalone_outcome_defined: true
+    suitable_labeled_dataset: true
+    label_integrity_verified: true
+    dataset_provenance_documented: true
+    feature_schema_frozen: true
+    leakage_review_completed: true
+    split_protocol_documented: true
+    model_trained_and_evaluated: true
+    metrics_reported: true
+    calibration_assessed: false
+    limitations_documented: true
+    privacy_review_completed: true
+limitations:
+- Academic research demonstration only; not a diagnostic device or clinical risk score.
+- Model score reflects classification of self-reported sleep duration (< 7 hours) in NHANES 2021-2023 adults, not prospective health prognosis.
+- v1.1.0 external performance is weak (NHANES 2013-2014 ROC-AUC 0.5347; recall 0.1181 and specificity 0.8982 at threshold 0.4837). Features provide limited separation for sleep insufficiency.
+- Cannot substitute professional medical evaluation or causal lifestyle advice.
+ui:
+  public_target_summary: "Self-reported usual weekday or workday sleep under seven hours."
+  card_description: "Sleep Habits Learning Module — In Progress. Learn what is being studied and why no personal score is available."
+  action_label: Learn about sleep habits
+  unavailable_message: Personal sleep estimates are not available yet.
+  evidence_gate_explanation: "This module is currently in research definition. It does not provide numeric risk estimates."

@@ -1,0 +1,118 @@
+# Arogya Dristhi
+# Prototype excludes datasets, model artifacts, logs, and uploaded reports
+
+# Environment and IDE
+.env
+.env.local
+.env.*.local
+.venv/
+venv/
+env/
+ENV/
+*.env
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.python-version
+
+# Data and model artifacts (local only)
+data/
+artifacts/
+reports/
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.pth
+*.pt
+*.onnx
+
+# Uploaded reports and temporary files
+uploads/
+temp/
+tmp/
+*.tmp
+*.temp
+*.upload
+*.report
+browser-*.png
+*.pdf
+*.dcm
+*.dicom
+
+# Logs
+logs/
+*.log
+*.log.*
+logfile*
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Streamlit
+.streamlit/
+**/.streamlit/*.toml
+
+# Jupyter
+.ipynb_checkpoints
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.*.yml
+
+# Virtual environment
+venv*/
+env*/
+
+# Platform-specific
+*.exe
+*.msi
+*.bat

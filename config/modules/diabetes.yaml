@@ -1,0 +1,186 @@
+# Arogya Dristhi Diabetes Module Manifest
+# Version: 0.2.0-candidate
+# Status: in_progress
+
+module:
+  domain_key: diabetes
+  display_name: Diabetes
+  status: in_progress
+
+# Target definition
+target:
+  name: "Self-reported clinician-diagnosed diabetes status at a BRFSS interview"
+  definition: "BRFSS DIABETE4=1 versus DIABETE4=3; pregnancy-only, borderline, unknown, and refused responses are excluded. This is recorded status at survey interview, not future onset."
+  positive_class: "Reported clinician-diagnosed diabetes"
+  eligible_population: "Adults represented in the CDC BRFSS 2023–2025 annual U.S. telephone-survey files, including recorded female and male categories."
+  population_notes: "Cross-sectional, self-reported U.S. survey data. The cohort does not represent every adult or every gender identity equally and does not support clinical screening claims."
+  intended_use: "Educational model-literacy module only. It does not provide a personal score, diagnosis, treatment recommendation, or future-risk prediction."
+
+# Dataset provenance
+dataset:
+  source_name: "CDC Behavioral Risk Factor Surveillance System (BRFSS) annual public-use files"
+  dataset_name: "BRFSS 2023 development, 2025 untouched external evaluation"
+  dataset_version: "Annual SAS Transport public-use files; 2023/2024/2025 parser contract verified locally"
+  license_name: "Public-use CDC survey data; local academic-demonstration use only."
+  access_notes: "The source ZIPs are retained locally for reproducibility and are not redistributed by this project."
+  cohort_description: "Adult BRFSS telephone-survey respondents with an eligible recorded diabetes-status response."
+  collection_start: null
+  collection_end: null
+  record_count: 342539
+  provenance_status: verified
+  provenance_notes: "The v0.2 candidate was selected using only the unused 2023 training/validation rows and externally evaluated once on untouched 2025 data. It remains in review because its endpoint is recorded status, raw scores are not approved as personal probabilities, and the fixed descriptive threshold has low recall."
+
+# Feature schema
+features:
+  schema_version: "2.0"
+  items:
+    - feature_key: "age_group"
+      display_label: "Age group"
+      data_type: "category"
+      unit: ""
+      required: false
+      minimum_value: null
+      maximum_value: null
+      allowed_values: []
+      description: "BRFSS five-year age category used for the educational model study."
+      display_order: 1
+    - feature_key: "recorded_sex"
+      display_label: "Recorded sex category"
+      data_type: "category"
+      unit: ""
+      required: false
+      minimum_value: null
+      maximum_value: null
+      allowed_values: []
+      description: "Recorded female or male source-data category; it is not a complete representation of gender identity."
+      display_order: 2
+    - feature_key: "bmi"
+      display_label: "Body Mass Index (BMI)"
+      data_type: "number"
+      unit: "kg/m²"
+      required: false
+      minimum_value: null
+      maximum_value: null
+      allowed_values: []
+      description: "Self-reported height and weight-derived survey BMI used in the study."
+      display_order: 3
+    - feature_key: "current_smoker"
+      display_label: "Current smoking status"
+      data_type: "category"
+      unit: ""
+      required: false
+      minimum_value: null
+      maximum_value: null
+      allowed_values: []
+      description: "BRFSS derived current-smoking category used in the study."
+      display_order: 4
+    - feature_key: "leisure_time_activity"
+      display_label: "Leisure-time activity"
+      data_type: "category"
+      unit: ""
+      required: false
+      minimum_value: null
+      maximum_value: null
+      allowed_values: []
+      description: "Whether the respondent reported leisure-time physical activity in the BRFSS study."
+      display_order: 5
+    - feature_key: "general_health"
+      display_label: "Self-rated general health"
+      data_type: "category"
+      unit: ""
+      required: false
+      minimum_value: null
+      maximum_value: null
+      allowed_values: []
+      description: "Survey self-rating from excellent through poor."
+      display_order: 6
+    - feature_key: "physical_unhealthy_days"
+      display_label: "Physically unhealthy days"
+      data_type: "integer"
+      unit: "days"
+      required: false
+      minimum_value: null
+      maximum_value: null
+      allowed_values: []
+      description: "Self-reported number of recent days when physical health was not good."
+      display_order: 7
+    - feature_key: "mental_unhealthy_days"
+      display_label: "Mentally unhealthy days"
+      data_type: "integer"
+      unit: "days"
+      required: false
+      minimum_value: null
+      maximum_value: null
+      allowed_values: []
+      description: "Self-reported number of recent days when mental health was not good."
+      display_order: 8
+
+# Model configuration
+model:
+  version: "0.2.0-candidate"
+  status: in_progress
+  algorithm_name: "LogisticRegression (regularized)"
+  preprocessing_summary: "Median imputation and standardization fitted only on BRFSS 2023 training rows; candidate selection used the unused validation rows."
+  threshold_value: 0.5
+  output_kind: score
+  probability_calibrated: false
+  calibration_summary: "Raw scores were assessed but are not approved as personal probabilities."
+  artifact_uri: "diabetes_brfss/v0.2.0_candidate/model_pipeline.joblib"
+  artifact_sha256: "b5135fa4f2dfbd8f17dde55779995415b12b5168ad62adc3bf450beb449b4071"
+  trained_at: "2026-11-21"
+  published_at: null
+
+# Evaluation
+evaluations:
+  - evaluation_stage: "external_test"
+    evaluation_label: "Untouched BRFSS 2025 external evaluation — educational evidence only"
+    sample_count: 342539
+    split_seed: 42
+    split_description: "Model selected using BRFSS 2023 training/validation rows; 2025 was not used for model or threshold selection."
+    metrics_status: "generated"
+    metrics:
+      - metric_key: "accuracy"
+        metric_value: 0.8479
+      - metric_key: "precision"
+        metric_value: 0.4865
+      - metric_key: "recall"
+        metric_value: 0.1005
+      - metric_key: "specificity"
+        metric_value: 0.9811
+      - metric_key: "f1"
+        metric_value: 0.1666
+      - metric_key: "roc_auc"
+        metric_value: 0.7850
+
+# Release information
+release:
+  latest_review_decision: in_review
+  review_rationale: "The BRFSS candidate has stable external discrimination but its endpoint is recorded status, not future risk. At the fixed descriptive threshold its recall is 0.1005, so it is not enabled for personal health use."
+  evidence_checklist:
+    target_defined: true
+    target_integrity_verified: true
+    dataset_provenance_documented: true
+    population_disclosure_prepared: true
+    feature_schema_frozen: true
+    leakage_review_completed: true
+    split_protocol_documented: true
+    model_trained_and_evaluated: true
+    metrics_reported: true
+    calibration_assessed: true
+    limitations_documented: true
+    privacy_review_completed: true
+
+# Limitations
+limitations:
+  - "BRFSS is a cross-sectional self-reported telephone survey; associations are not causal."
+  - "The target is recorded existing diabetes status, not future diabetes onset or a diagnosis."
+  - "The fixed reporting threshold has low recall and is not suitable for individual classification."
+  - "Raw model output is not a personal probability and no personal score is shown."
+
+# UI configuration
+ui:
+  public_target_summary: "Patterns associated with self-reported clinician-diagnosed diabetes status in a U.S. adult survey."
+  card_description: "Learn why a model can show population patterns without providing a personal diabetes-risk score."
+  action_label: "Explore diabetes patterns"
+  unavailable_message: "Personal diabetes estimates are not available."
+  evidence_gate_explanation: "This all-adult BRFSS learning module is in review and does not provide a personal health score, prediction, or probability."

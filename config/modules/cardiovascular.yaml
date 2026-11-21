@@ -1,0 +1,232 @@
+# Arogya Dristhi Cardiovascular Module Manifest
+# Version: 1.0.0
+# Status: active
+
+module:
+  domain_key: cardiovascular
+  display_name: Cardiovascular
+  status: active
+
+# Target definition
+target:
+  name: "Presence of heart disease (angiographic disease status > 0)"
+  definition: "Binary classification indicating significant coronary artery narrowing (> 50% diameter narrowing in at least one major vessel) as determined by coronary angiogram."
+  positive_class: "Presence of heart disease (angiographic disease status > 0)"
+  eligible_population: "Adult patients presenting for cardiac evaluation at the Cleveland Clinic Foundation."
+  intended_use: "Health-awareness model score for the documented Cleveland study group only; not a diagnosis or treatment advice."
+
+# Dataset provenance
+dataset:
+  source_name: "UCI Machine Learning Repository"
+  dataset_name: "Heart Disease Data (Cleveland database)"
+  dataset_version: "1988"
+  license_name: "CC BY 4.0"
+  access_notes: "Publicly available via UCI ML Repository."
+  cohort_description: "303 patient records with 14 clinical and demographic attributes."
+  collection_start: null
+  collection_end: null
+  record_count: 303
+  provenance_status: documented
+  provenance_notes: "Attribution: CC BY 4.0 via the UCI Machine Learning Repository. The exact collection start and end dates for the 1988 Cleveland cohort have not been verified from an authoritative source, so no collection dates are asserted here. Target and population are limited to the Cleveland angiographic cohort: adult patients presenting for cardiac evaluation at the Cleveland Clinic Foundation, with the target defined as significant coronary artery narrowing (> 50% diameter narrowing in at least one major vessel) determined by coronary angiogram."
+
+# Feature schema
+features:
+  schema_version: "1.0"
+  items:
+    - feature_key: "age"
+      display_label: "Age"
+      data_type: "integer"
+      unit: "years"
+      required: true
+      minimum_value: 18
+      maximum_value: 120
+      allowed_values: []
+      description: "Age in years."
+      display_order: 1
+    - feature_key: "sex"
+      display_label: "Biological Sex"
+      data_type: "category"
+      unit: null
+      required: true
+      minimum_value: null
+      maximum_value: null
+      allowed_values: [0, 1]
+      description: "Biological sex (0 = female, 1 = male)."
+      display_order: 2
+    - feature_key: "cp"
+      display_label: "Chest Pain Type"
+      data_type: "category"
+      unit: null
+      required: true
+      minimum_value: null
+      maximum_value: null
+      allowed_values: [1, 2, 3, 4]
+      description: "Chest pain type (1 = typical angina, 2 = atypical angina, 3 = non-anginal pain, 4 = asymptomatic)."
+      display_order: 3
+    - feature_key: "trestbps"
+      display_label: "Resting Blood Pressure"
+      data_type: "integer"
+      unit: "mmHg"
+      required: true
+      minimum_value: 80
+      maximum_value: 250
+      allowed_values: []
+      description: "Resting blood pressure in mm Hg on admission."
+      display_order: 4
+    - feature_key: "chol"
+      display_label: "Serum Cholesterol"
+      data_type: "integer"
+      unit: "mg/dl"
+      required: true
+      minimum_value: 100
+      maximum_value: 600
+      allowed_values: []
+      description: "Serum cholesterol in mg/dl."
+      display_order: 5
+    - feature_key: "fbs"
+      display_label: "Fasting Blood Sugar > 120 mg/dl"
+      data_type: "category"
+      unit: null
+      required: true
+      minimum_value: null
+      maximum_value: null
+      allowed_values: [0, 1]
+      description: "Fasting blood sugar > 120 mg/dl (0 = false, 1 = true)."
+      display_order: 6
+    - feature_key: "restecg"
+      display_label: "Resting ECG Results"
+      data_type: "category"
+      unit: null
+      required: true
+      minimum_value: null
+      maximum_value: null
+      allowed_values: [0, 1, 2]
+      description: "Resting ECG results (0 = normal, 1 = ST-T wave abnormality, 2 = left ventricular hypertrophy)."
+      display_order: 7
+    - feature_key: "thalach"
+      display_label: "Maximum Heart Rate Achieved"
+      data_type: "integer"
+      unit: "bpm"
+      required: true
+      minimum_value: 60
+      maximum_value: 220
+      allowed_values: []
+      description: "Maximum heart rate achieved during exercise test."
+      display_order: 8
+    - feature_key: "exang"
+      display_label: "Exercise Induced Angina"
+      data_type: "category"
+      unit: null
+      required: true
+      minimum_value: null
+      maximum_value: null
+      allowed_values: [0, 1]
+      description: "Exercise induced angina (0 = no, 1 = yes)."
+      display_order: 9
+    - feature_key: "oldpeak"
+      display_label: "ST Depression (Oldpeak)"
+      data_type: "number"
+      unit: "mm"
+      required: true
+      minimum_value: 0.0
+      maximum_value: 10.0
+      allowed_values: []
+      description: "ST depression induced by exercise relative to rest."
+      display_order: 10
+    - feature_key: "slope"
+      display_label: "Peak Exercise ST Segment Slope"
+      data_type: "category"
+      unit: null
+      required: true
+      minimum_value: null
+      maximum_value: null
+      allowed_values: [1, 2, 3]
+      description: "Slope of peak exercise ST segment (1 = upsloping, 2 = flat, 3 = downsloping)."
+      display_order: 11
+    - feature_key: "ca"
+      display_label: "Major Vessels Colored by Fluoroscopy"
+      data_type: "integer"
+      unit: "vessels"
+      required: true
+      minimum_value: 0
+      maximum_value: 3
+      allowed_values: []
+      description: "Number of major vessels (0–3) colored by fluoroscopy."
+      display_order: 12
+    - feature_key: "thal"
+      display_label: "Thalassemia"
+      data_type: "category"
+      unit: null
+      required: true
+      minimum_value: null
+      maximum_value: null
+      allowed_values: [3, 6, 7]
+      description: "Thalassemia type (3 = normal, 6 = fixed defect, 7 = reversible defect)."
+      display_order: 13
+
+# Model configuration
+model:
+  version: "1.0.0"
+  status: published
+  algorithm_name: "LogisticRegression"
+  preprocessing_summary: "Median imputation for missing values and StandardScaler normalization, fitted strictly on training splits."
+  threshold_value: 0.5
+  output_kind: score
+  probability_calibrated: false
+  calibration_summary: "Uncalibrated model score; probability calibration not evaluated."
+  artifact_uri: "cardiovascular/v1.0.0/model_pipeline.joblib"
+  artifact_sha256: "6c960aa4240570eb726dd38928af50cdb27800a2c7d0af72c63e7ffac228ec74"
+  trained_at: "2026-11-10"
+  published_at: "2026-11-10"
+
+# Evaluation
+evaluations:
+  - evaluation_stage: "internal_test"
+    evaluation_label: "Held-out test cohort (20%) — Evaluation report generated and approved for academic demonstration"
+    sample_count: 61
+    split_seed: 42
+    split_description: "Stratified 70/10/20 train/val/test split."
+    metrics_status: "generated_and_approved"
+    metrics:
+      - metric_key: "accuracy"
+        metric_value: 0.8689
+      - metric_key: "precision"
+        metric_value: 0.8125
+      - metric_key: "recall"
+        metric_value: 0.9286
+      - metric_key: "specificity"
+        metric_value: 0.8182
+      - metric_key: "f1"
+        metric_value: 0.8667
+      - metric_key: "roc_auc"
+        metric_value: 0.9545
+
+# Release information
+release:
+  latest_review_decision: approved
+  review_rationale: "Approved for academic demonstration under documented limitations; uncalibrated model score output without clinical validation."
+  evidence_checklist:
+    target_defined: true
+    dataset_provenance_documented: true
+    feature_schema_frozen: true
+    leakage_review_completed: true
+    split_protocol_documented: true
+    model_trained_and_evaluated: true
+    metrics_reported: true
+    calibration_assessed: false
+    limitations_documented: true
+    privacy_review_completed: true
+
+# Limitations
+limitations:
+  - "Single-center cohort (Cleveland Clinic) limits generalizability to broader populations."
+  - "Observational dataset; associations are not causal."
+  - "Not a substitute for clinical judgment or diagnostic angiography."
+  - "Research estimate; not a diagnosis."
+
+# UI configuration
+ui:
+  public_target_summary: "Patterns linked to documented heart-disease status in a Cleveland Clinic study group."
+  card_description: "Learn how a limited Cleveland Clinic study-group model uses selected health information."
+  action_label: "Explore heart health factors"
+  unavailable_message: "Cardiovascular predictions are currently unavailable."
