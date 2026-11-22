@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+:root {
+  --ad-theme: light;
+  --ad-primary: #00524e;
+  --ad-primary-hover: #176b67;
+  --ad-on-primary: #ffffff;
+  --ad-secondary: #4e6073;
+  --ad-bg: #f3faff;
+  --ad-surface: #ffffff;
+  --ad-surface-low: #e8f6fe;
+  --ad-surface-container: #e2f0f8;
+  --ad-surface-high: #dceaf2;
+  --ad-text: #101d23;
+  --ad-muted: #3f4948;
+  --ad-success: #00533a;
+  --ad-warning: #8a5a00;
+  --ad-error: #ba1a1a;
+  --ad-border: rgba(16, 29, 35, 0.14);
+  --ad-border-subtle: rgba(16, 29, 35, 0.08);
+  --ad-row-hover: rgba(16, 29, 35, 0.04);
+  --ad-disabled: rgba(16, 29, 35, 0.40);
+  --ad-backdrop: rgba(243, 250, 255, 0.78);
+  --ad-header-glass: rgba(255, 255, 255, 0.90);
+  --ad-shadow-1: 0 1px 3px rgba(16, 29, 35, 0.08);
+  --ad-shadow-2: 0 8px 24px rgba(16, 29, 35, 0.12);
+  --ad-success-bg: rgba(0, 83, 58, 0.10);
+  --ad-warning-bg: rgba(138, 90, 0, 0.10);
+  --ad-error-bg: rgba(186, 26, 26, 0.10);
+  --ad-info-bg: rgba(0, 82, 78, 0.10);
+  --ad-font-ui: Inter, "Segoe UI", Arial, sans-serif;
+  --ad-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --ad-theme: dark;
+  --ad-primary: #5cc7ba;
+  --ad-primary-hover: #4db3a7;
+  --ad-on-primary: #070f13;
+  --ad-secondary: #d4d4d8;
+  --ad-bg: #000000;
+  --ad-surface: #121215;
+  --ad-surface-low: #09090b;
+  --ad-surface-container: #161618;
+  --ad-surface-high: #1c1c20;
+  --ad-text: #f4f4f5;
+  --ad-muted: #a1a1aa;
+  --ad-success: #4ade80;
+  --ad-warning: #f2c46d;
+  --ad-error: #ff7b86;
+  --ad-border: #27272a;
+  --ad-border-subtle: #202024;
+  --ad-row-hover: rgba(244, 244, 245, 0.04);
+  --ad-disabled: rgba(244, 244, 245, 0.40);
+  --ad-backdrop: rgba(0, 0, 0, 0.78);
+  --ad-header-glass: rgba(12, 12, 14, 0.92);
+  --ad-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --ad-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.65);
+  --ad-success-bg: rgba(74, 222, 128, 0.10);
+  --ad-warning-bg: rgba(242, 196, 109, 0.10);
+  --ad-error-bg: rgba(255, 123, 134, 0.10);
+  --ad-info-bg: rgba(92, 199, 186, 0.10);
+}
+
+html,
+body {
+  background-color: var(--ad-bg);
+  color: var(--ad-text);
+  font-family: var(--ad-font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-code {
+  font-family: var(--ad-font-mono);
+}
+
+*:focus-visible {
+  outline: 3px solid var(--ad-primary);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .ad-card {
+    background-color: var(--ad-surface);
+    border: 1px solid var(--ad-border);
+    border-radius: 12px;
+    box-shadow: var(--ad-shadow-1);
+  }
+
+  .ad-card-interactive {
+    transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  }
+
+  .ad-card-interactive:hover {
+    border-color: var(--ad-primary);
+  }
+
+  .ad-panel-low {
+    background-color: var(--ad-surface-low);
+    border: 1px solid var(--ad-border-subtle);
+    border-radius: 10px;
+  }
+
+  .ad-panel-container {
+    background-color: var(--ad-surface-container);
+    border: 1px solid var(--ad-border);
+    border-radius: 10px;
+  }
+
+  .ad-panel-high {
+    background-color: var(--ad-surface-high);
+    border: 1px solid var(--ad-border);
+    border-radius: 10px;
+  }
+
+  .ad-input {
+    background-color: var(--ad-surface-low);
+    color: var(--ad-text);
+    border: 1px solid var(--ad-border);
+    border-radius: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-family: var(--ad-font-ui);
+    font-size: 16px;
+    width: 100%;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .ad-input:hover:not(:disabled) {
+    border-color: var(--ad-secondary);
+  }
+
+  .ad-input:focus {
+    background-color: var(--ad-surface);
+    border-color: var(--ad-primary);
+  }
+
+  .ad-input-error {
+    border-color: var(--ad-error);
+  }
+
+  .ad-input:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  input[type='number'].ad-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type='number'].ad-input::-webkit-inner-spin-button,
+  input[type='number'].ad-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .ad-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .ad-btn-primary {
+    background-color: var(--ad-primary);
+    color: var(--ad-on-primary);
+    border: 1px solid var(--ad-primary);
+  }
+
+  .ad-btn-primary:hover:not(:disabled) {
+    background-color: var(--ad-primary-hover);
+    border-color: var(--ad-primary-hover);
+  }
+
+  .ad-btn-secondary {
+    background-color: var(--ad-surface-container);
+    color: var(--ad-text);
+    border: 1px solid var(--ad-border);
+  }
+
+  .ad-btn-secondary:hover:not(:disabled) {
+    background-color: var(--ad-surface-high);
+    border-color: var(--ad-secondary);
+  }
+
+  .ad-btn-tertiary {
+    background-color: transparent;
+    color: var(--ad-text);
+    border: 1px solid transparent;
+  }
+
+  .ad-btn-tertiary:hover:not(:disabled) {
+    color: var(--ad-primary);
+    text-decoration: underline;
+  }
+
+  .ad-btn-destructive {
+    background-color: var(--ad-error);
+    color: var(--ad-on-primary);
+    border: 1px solid var(--ad-error);
+  }
+
+  .ad-btn-destructive:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+
+  .ad-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
