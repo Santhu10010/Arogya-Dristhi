@@ -1,197 +1,71 @@
-# Arogya Dristhi Diabetes Module Manifest
-# Version: 1.0.0
-# Status: active
-
 module:
   domain_key: diabetes
   display_name: Diabetes
-  status: active
-
-# Target definition
+  status: in_progress
 target:
-  name: "Elevated glycohemoglobin (HbA1c >= 6.5% diabetes-range status)"
-  definition: "Binary classification of laboratory glycohemoglobin LBXGH >= 6.5% in CDC NHANES adults aged 18+. Measures recorded glycemic elevation at exam, not future onset or a clinical diagnosis."
-  positive_class: "Elevated HbA1c (>= 6.5%)"
-  eligible_population: "Adults aged 18 and older in CDC NHANES 2017–March 2020 (development) and NHANES 2021–2023 (untouched external evaluation)."
-  population_notes: "Cross-sectional U.S. survey and examination cohort. Metrics are unweighted raw-sample estimates and do not replace laboratory HbA1c or clinical glucose testing."
-  intended_use: "Educational health-awareness screening-pattern demonstration for adults using non-laboratory inputs; not a diagnosis or treatment advice."
-
-# Dataset provenance
+  name: "Self-reported diagnosed diabetes status"
+  definition: "BRFSS respondents reporting a clinician diagnosis of diabetes versus respondents reporting no diagnosis at the survey interview. This is not future diabetes onset."
+  positive_class: "Self-reported clinician-diagnosed diabetes"
+  eligible_population: "Adults surveyed in the US BRFSS; not validated for individual use."
+  intended_use: "Restricted academic model demonstration only; not a diagnosis, risk estimate, or medical recommendation."
 dataset:
-  source_name: "CDC National Center for Health Statistics (NCHS)"
-  dataset_name: "National Health and Nutrition Examination Survey (NHANES)"
-  dataset_version: "Development: NHANES 2017–March 2020 (P_*); external evaluation: NHANES 2021–2023 (*_L)"
-  license_name: "Public Domain (US Government)"
-  access_notes: "Publicly available via CDC/NCHS XPT files (DEMO, BMX, GHB, BPXO, BPQ, HUQ, PAQ, SMQ)."
-  cohort_description: "8,464 eligible adults in NHANES 2017–March 2020 (6,348 train / 2,116 validation) and 6,002 untouched adults in NHANES 2021–2023 with valid HbA1c."
-  collection_start: "2017-01-01"
-  collection_end: "2023-08-31"
-  record_count: 6002
-  provenance_status: verified
-  provenance_notes: "Developed strictly on NHANES 2017–March 2020 (train/validation split seed 42) with zero laboratory glucose, HbA1c, insulin, or diabetes-medication inputs. Evaluated once on untouched NHANES 2021–2023."
-
-# Feature schema
+  source_name: "CDC Behavioral Risk Factor Surveillance System"
+  dataset_name: "BRFSS adult survey"
+  dataset_version: "2023 development; 2025 external evaluation"
+  license_name: "Public-use survey data"
+  access_notes: "Survey responses are self-reported; results here are unweighted sample metrics."
+  cohort_description: "Adults in BRFSS annual surveys; pregnancy-only and borderline diabetes answers are excluded."
+  record_count: 418492
+  provenance_status: documented_with_limitations
 features:
-  schema_version: "3.0"
+  schema_version: "brfss-0.2"
   items:
-    - feature_key: "age"
-      display_label: "Age"
-      data_type: "integer"
-      unit: "years"
-      required: true
-      minimum_value: 18
-      maximum_value: 80
-      allowed_values: []
-      description: "Age in years (NHANES top-codes 80+ as 80)."
-      display_order: 1
-    - feature_key: "sex"
-      display_label: "Biological Sex"
-      data_type: "category"
-      unit: null
-      required: true
-      minimum_value: null
-      maximum_value: null
-      allowed_values: [0, 1]
-      description: "Recorded biological sex (0 = Female, 1 = Male)."
-      display_order: 2
-    - feature_key: "bmi"
-      display_label: "Body Mass Index (BMI)"
-      data_type: "number"
-      unit: "kg/m²"
-      required: true
-      minimum_value: 12.0
-      maximum_value: 80.0
-      allowed_values: []
-      description: "Body mass index in kg/m²."
-      display_order: 3
-    - feature_key: "waist_cm"
-      display_label: "Waist Circumference"
-      data_type: "number"
-      unit: "cm"
-      required: true
-      minimum_value: 50.0
-      maximum_value: 180.0
-      allowed_values: []
-      description: "Waist circumference measured in centimeters."
-      display_order: 4
-    - feature_key: "systolic_bp"
-      display_label: "Systolic Blood Pressure"
-      data_type: "integer"
-      unit: "mmHg"
-      required: true
-      minimum_value: 70
-      maximum_value: 240
-      allowed_values: []
-      description: "Resting systolic blood pressure in mmHg."
-      display_order: 5
-    - feature_key: "hypertension_history"
-      display_label: "Ever Told High Blood Pressure"
-      data_type: "category"
-      unit: null
-      required: true
-      minimum_value: null
-      maximum_value: null
-      allowed_values: [0, 1]
-      description: "Whether a doctor or health professional ever told you that you had high blood pressure (0 = No, 1 = Yes)."
-      display_order: 6
-    - feature_key: "general_health"
-      display_label: "Self-Rated General Health"
-      data_type: "category"
-      unit: null
-      required: true
-      minimum_value: null
-      maximum_value: null
-      allowed_values: [1, 2, 3, 4, 5]
-      description: "General health rating (1 = Excellent, 2 = Very good, 3 = Good, 4 = Fair, 5 = Poor)."
-      display_order: 7
-    - feature_key: "mvpa_min_week"
-      display_label: "Weekly Physical Activity (MVPA)"
-      data_type: "integer"
-      unit: "minutes/week"
-      required: true
-      minimum_value: 0
-      maximum_value: 2500
-      allowed_values: []
-      description: "Moderate-to-vigorous leisure physical activity minutes per week (moderate + 2 × vigorous)."
-      display_order: 8
-    - feature_key: "current_smoker"
-      display_label: "Current Smoking Status"
-      data_type: "category"
-      unit: null
-      required: true
-      minimum_value: null
-      maximum_value: null
-      allowed_values: [0, 1]
-      description: "Current cigarette smoking status (0 = Non-smoker / Former, 1 = Current smoker)."
-      display_order: 9
-
-# Model configuration
+    - {feature_key: age_group, display_label: "Age group", data_type: category, unit: null, required: true, minimum_value: null, maximum_value: null, allowed_values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], description: "BRFSS five-year age group, from 18–24 to 80+.", display_order: 1}
+    - {feature_key: recorded_sex, display_label: "Recorded sex", data_type: category, unit: null, required: true, minimum_value: null, maximum_value: null, allowed_values: [0, 1], description: "Recorded sex in the source survey.", display_order: 2}
+    - {feature_key: bmi, display_label: "Body mass index", data_type: number, unit: "kg/m²", required: true, minimum_value: 10, maximum_value: 99.98, allowed_values: [], description: "Body mass index.", display_order: 3}
+    - {feature_key: current_smoker, display_label: "Current smoker", data_type: category, unit: null, required: true, minimum_value: null, maximum_value: null, allowed_values: [0, 1], description: "Currently smokes cigarettes.", display_order: 4}
+    - {feature_key: leisure_time_activity, display_label: "Physical activity in leisure time", data_type: category, unit: null, required: true, minimum_value: null, maximum_value: null, allowed_values: [0, 1], description: "Any leisure-time activity in the past month.", display_order: 5}
+    - {feature_key: general_health, display_label: "Self-rated general health", data_type: category, unit: null, required: true, minimum_value: null, maximum_value: null, allowed_values: [1, 2, 3, 4, 5], description: "Self-rated health from excellent to poor.", display_order: 6}
+    - {feature_key: physical_unhealthy_days, display_label: "Physically unhealthy days", data_type: integer, unit: days in last 30, required: true, minimum_value: 0, maximum_value: 30, allowed_values: [], description: "Days of poor physical health in the past 30 days.", display_order: 7}
+    - {feature_key: mental_unhealthy_days, display_label: "Mentally unhealthy days", data_type: integer, unit: days in last 30, required: true, minimum_value: 0, maximum_value: 30, allowed_values: [], description: "Days of poor mental health in the past 30 days.", display_order: 8}
 model:
-  version: "1.0.0"
-  status: published
-  algorithm_name: "LogisticRegression (L2-regularized + Platt calibration)"
-  preprocessing_summary: "NHANES sentinel cleaning, log1p(MVPA), median imputation, and StandardScaler fitted strictly on 2017–March 2020 training split; Platt calibration and Youden threshold fitted strictly on 2017–March 2020 validation split."
-  threshold_value: 0.11
-  output_kind: probability
-  probability_calibrated: true
-  calibration_summary: "Platt scaling (sigmoid(0.9118 * logit - 0.1333)) fitted on 2017–March 2020 validation split; external NHANES 2021–2023 Brier score = 0.0919 (95% CI: 0.0871–0.0970)."
-  artifact_uri: "nhanes_diabetes/v1.0.0/model_params.json"
-  artifact_sha256: "nhanes-2017-2023-diabetes-hba1c-65-v1"
-  trained_at: "2026-11-21"
-  published_at: "2026-11-21"
-
-# Evaluation
-evaluations:
-  - evaluation_stage: "external_test"
-    evaluation_label: "Untouched NHANES 2021–2023 external evaluation (n=6,002)"
-    sample_count: 6002
-    split_seed: 42
-    split_description: "Stratified 75/25 train/val split on NHANES 2017–March 2020 (6,348 train, 2,116 val); external test once on untouched NHANES 2021–2023 (6,002)."
-    metrics_status: "generated_and_approved"
-    metrics:
-      - metric_key: "accuracy"
-        metric_value: 0.6300
-      - metric_key: "precision"
-        metric_value: 0.2259
-      - metric_key: "recall"
-        metric_value: 0.8571
-      - metric_key: "specificity"
-        metric_value: 0.5989
-      - metric_key: "f1"
-        metric_value: 0.3575
-      - metric_key: "roc_auc"
-        metric_value: 0.8033
-      - metric_key: "brier_score"
-        metric_value: 0.0919
-
-# Release information
+  version: "0.2.0-candidate"
+  status: in_progress
+  algorithm_name: "Logistic regression"
+  preprocessing_summary: "Median imputation and standardization fitted on the BRFSS development data."
+  threshold_value: 0.5
+  output_kind: score
+  probability_calibrated: false
+  calibration_summary: "Uncalibrated demonstration score; not a personal probability."
+  artifact_uri: "diabetes_brfss/v0.2.0_candidate/model_pipeline.joblib"
+  artifact_sha256: "b5135fa4f2dfbd8f17dde55779995415b12b5168ad62adc3bf450beb449b4071"
 release:
-  latest_review_decision: approved
-  review_rationale: "Approved for health-awareness learning. Non-laboratory NHANES 2017–2020 model achieves external 2021–2023 ROC-AUC 0.8033, recall 0.8571 at validation-selected Youden threshold 0.11, and calibrated Brier score 0.0919."
+  latest_review_decision: in_review
+  academic_demo_enabled: true
+  review_rationale: "Research candidate remains in review; exposed only for a restricted academic demonstration, not approved for individual use."
   evidence_checklist:
     target_defined: true
-    target_integrity_verified: true
-    dataset_provenance_documented: true
-    population_disclosure_prepared: true
-    feature_schema_frozen: true
-    leakage_review_completed: true
-    split_protocol_documented: true
-    model_trained_and_evaluated: true
-    metrics_reported: true
-    calibration_assessed: true
-    limitations_documented: true
-    privacy_review_completed: true
-
-# Limitations
+    schema_documented: true
+    external_evaluation_recorded: true
+    clinical_validation: false
+    approval_for_individual_use: false
+evaluations:
+  - evaluation_stage: external_test
+    evaluation_label: "BRFSS 2025 external survey — unweighted"
+    sample_count: 342539
+    split_description: "2025 survey excluded from candidate training and selection."
+    metrics_status: generated
+    metrics:
+      - {metric_key: accuracy, metric_value: 0.8479}
+      - {metric_key: recall, metric_value: 0.1005}
+      - {metric_key: specificity, metric_value: 0.9811}
+      - {metric_key: roc_auc, metric_value: 0.7850}
 limitations:
-  - "Cross-sectional NHANES cohort (2017–2023); outputs reflect prevalence patterns of HbA1c >= 6.5% at exam, not future onset."
-  - "Metrics are unweighted raw NHANES sample estimates, not nationally weighted population estimates."
-  - "At the high-sensitivity screening threshold (0.11), false positives are common (specificity 0.5989, precision 0.2259)."
-  - "Not a substitute for laboratory HbA1c, fasting plasma glucose, oral glucose tolerance testing, or clinical diagnosis."
-
-# UI configuration
+  - "At the evaluated threshold, recall was about 10%: about nine in ten positive survey respondents were missed."
+  - "Self-reported status in a cross-sectional US survey; not prospective diabetes risk or clinical diagnosis."
+  - "Academic demonstration only. Do not use this score for health decisions."
 ui:
-  public_target_summary: "Non-laboratory patterns associated with elevated HbA1c (>= 6.5%) in CDC NHANES adults."
-  card_description: "Explore how age, waist circumference, BMI, blood pressure, and activity relate to elevated HbA1c patterns in NHANES."
-  action_label: "Explore diabetes factors"
-  unavailable_message: "Diabetes predictions are currently unavailable."
+  public_target_summary: "Experimental model of self-reported diagnosed diabetes in a US adult survey."
+  card_description: "Explore a BRFSS adult survey research candidate and its limitations."
+  action_label: "Run academic demonstration"
+  unavailable_message: "The BRFSS research candidate is unavailable."

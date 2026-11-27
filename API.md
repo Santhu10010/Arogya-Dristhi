@@ -1,8 +1,8 @@
 # Arogya Dristhi — API Contract
 
-**Status:** Proposed HTTP API contract; no application code is implemented by this document.  
+**Status:** Implemented local FastAPI contract for the experimental academic demonstration.
 **Sources of truth:** PRD.md, ARCHITECTURE.md, and DATABASE.md.  
-**MVP boundary:** ARCHITECTURE.md specifies a local Streamlit app calling Python services in-process, not an HTTP API. The routes below are an optional adapter contract for a later split-process/hosted deployment. In the MVP, the same request/response concepts are internal service calls.
+**MVP boundary:** The local Streamlit client calls the FastAPI application at `/api`. The API uses only Python artifact-backed services; it does not delegate prediction logic to the browser.
 
 ## 1. Source-of-truth alignment and flagged gaps
 
@@ -25,7 +25,7 @@ No endpoint is provided for accounts, saved assessments, report storage, predict
 ### Base URL and media types
 
 - Base path: /api/v1
-- Local development base URL: http://127.0.0.1:8501/api/v1 only if a later HTTP adapter is implemented. The current Streamlit MVP does not serve these routes.
+- Local development base URL: http://127.0.0.1:8000/api/v1 when running the Streamlit edition (`python -m backend.dev_server`).
 - Request/response encoding: UTF-8 JSON.
 - JSON endpoints send Accept: application/json and Content-Type: application/json when a body exists.
 - Report upload uses multipart/form-data; the client must set the multipart boundary.

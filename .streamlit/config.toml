@@ -1,0 +1,21 @@
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"
+
+[theme.light]
+primaryColor = "#00524E"
+backgroundColor = "#F3FAFF"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#101D23"
+
+[theme.dark]
+primaryColor = "#5CC7BA"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#121215"
+textColor = "#F4F4F5"

@@ -1,0 +1,17 @@
+{
+  "cardiovascular": [
+    {"age": 54, "sex": 1, "cp": 3, "trestbps": 132, "chol": 245, "fbs": 0, "restecg": 0, "thalach": 150, "exang": 0, "oldpeak": 1.0, "slope": 2, "ca": 0, "thal": 3},
+    {"age": 42, "sex": 0, "cp": 2, "trestbps": 118, "chol": 188, "fbs": 0, "restecg": 0, "thalach": 169, "exang": 0, "oldpeak": 0.0, "slope": 1, "ca": 0, "thal": 3},
+    {"age": 65, "sex": 1, "cp": 4, "trestbps": 148, "chol": 267, "fbs": 1, "restecg": 2, "thalach": 118, "exang": 1, "oldpeak": 2.3, "slope": 2, "ca": 2, "thal": 7}
+  ],
+  "diabetes": [
+    {"age_group": 8, "recorded_sex": 0, "bmi": 29.4, "current_smoker": 0, "leisure_time_activity": 1, "general_health": 3, "physical_unhealthy_days": 2, "mental_unhealthy_days": 1},
+    {"age_group": 5, "recorded_sex": 1, "bmi": 24.5, "current_smoker": 0, "leisure_time_activity": 1, "general_health": 2, "physical_unhealthy_days": 0, "mental_unhealthy_days": 2},
+    {"age_group": 10, "recorded_sex": 1, "bmi": 35.6, "current_smoker": 1, "leisure_time_activity": 0, "general_health": 4, "physical_unhealthy_days": 13, "mental_unhealthy_days": 6}
+  ],
+  "lifestyle": [
+    {"age": 52, "sex": 0, "bmi": 27.4, "sleep_hours_weekday": 7.0, "moderate_min_week": 120, "vigorous_min_week": 30, "sedentary_min_day": 360, "current_smoker": 0, "alcohol_drinks_week": 2, "hours_worked_week": 40},
+    {"age": 35, "sex": 1, "bmi": 24.2, "sleep_hours_weekday": 7.5, "moderate_min_week": 150, "vigorous_min_week": 60, "sedentary_min_day": 300, "current_smoker": 0, "alcohol_drinks_week": 0, "hours_worked_week": 38},
+    {"age": 63, "sex": 0, "bmi": 32.1, "sleep_hours_weekday": 5.5, "moderate_min_week": 30, "vigorous_min_week": 0, "sedentary_min_day": 600, "current_smoker": 1, "alcohol_drinks_week": 5, "hours_worked_week": 50}
+  ]
+}

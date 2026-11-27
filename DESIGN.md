@@ -92,7 +92,7 @@ At all sizes, preserve logical reading order. Never hide critical warnings, limi
 
 ## 4. Iconography and data visualization
 
-- Use one consistent line-icon family already installed in the app (`lucide-react`); do not mix external icon fonts.
+- Use Streamlit's native icon set for the Streamlit edition.
 - Decorative icons use `aria-hidden="true"`. Meaningful icons always pair with visible text labels or `aria-label`.
 - Charts use the approved palette only (`Primary`, `Secondary`, `Success`, `Warning`, `Error`), label axes/units clearly, display tabular values, and include plain-language summaries or expandable tables.
 - Inline SVG visualizations (such as cohort ROC sparklines and score cutoff gauges) use deterministic geometries derived from documented evaluation values and semantic CSS variables—no fabricated telemetry or causal claims.

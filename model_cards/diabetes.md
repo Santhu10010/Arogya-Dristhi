@@ -1,48 +1,75 @@
-# Diabetes patterns module — model card
+# Diabetes patterns learning module — model card
 
 ## Status
 
-**Published for health-awareness learning (v1.0.0).** Replaces the gated `v0.2.0-candidate` BRFSS survey-only model with a non-laboratory NHANES glycemic-elevation model trained on `NHANES 2017–March 2020` and externally evaluated on untouched `NHANES 2021–2023`. It is not a diagnostic device and does not replace laboratory HbA1c or glucose testing.
+**In review; restricted academic demonstration enabled.** The app can run
+the candidate to demonstrate model behavior. Its score must not be interpreted
+as a personal probability, diagnosis, screening result, or future risk.
 
 ## Target and intended use
 
-- **Target:** Laboratory glycohemoglobin `LBXGH >= 6.5%` (diabetes-range HbA1c) among CDC NHANES adults aged 18+.
-- **Meaning:** Cross-sectional prevalence of elevated HbA1c at examination; not future diabetes onset and not a clinical diagnosis.
-- **Intended use:** Educational demonstration of how non-laboratory demographics, anthropometrics, blood pressure, general health, activity, and smoking correlate with elevated HbA1c in NHANES.
+The candidate models **self-reported clinician-diagnosed diabetes
+status at a BRFSS interview**. It compares `DIABETE4=1` with `DIABETE4=3` and
+excludes pregnancy-only, borderline/prediabetes, missing, and refused answers.
+
+Because BRFSS is cross-sectional, the candidate cannot claim to predict future
+onset. Because its fixed reporting threshold has low recall, it is not suitable
+for individual classification or public health advice.
 
 ## Data and population
 
-- **Development (`NHANES 2017–March 2020`):** 8,464 eligible adults split stratified 75/25 into **6,348 training** (879 positive) and **2,116 validation** (293 positive), seed 42.
-- **External evaluation (`NHANES 2021–2023`):** 6,002 untouched adults (721 positive, 5,281 negative).
-- **Population note:** Metrics are unweighted raw NHANES sample estimates for U.S. adults aged 18–80 (80+ top-coded at 80).
+- Development: CDC BRFSS 2023 annual public-use file.
+- Candidate tuning: the unused 2023 training/validation portion only.
+- Final external evaluation: untouched CDC BRFSS 2025 annual public-use file,
+  342,539 eligible adult records.
+- Population: U.S. adult telephone-survey respondents, with source-data
+  recorded female and male categories. The survey does not represent every
+  adult or every gender identity equally.
 
-## Feature contract (zero laboratory leakage)
+## Feature contract
 
-Inputs: `age`, `sex`, `bmi`, `waist_cm`, `systolic_bp`, `hypertension_history`, `general_health`, `mvpa_min_week` (log1p-transformed), and `current_smoker`.
-All laboratory glucose, HbA1c, insulin, and diabetes-medication/diagnosis questionnaire items (`DIQ*`) are excluded from inputs to prevent target leakage.
+The offline study used age group, recorded sex, BMI, current smoking status,
+leisure-time activity, self-rated general health, physically unhealthy days,
+and mentally unhealthy days. All are survey features; none establishes a cause
+of diabetes.
 
-## Model, calibration, and external evaluation
+Diabetes-status questions, diabetes treatment, laboratory glucose, and other
+answer-revealing inputs are excluded. They could make a model appear more
+accurate by leaking the target.
 
-- **Algorithm:** L2-regularized Logistic Regression (`lambda = 0.0001`), median imputation and StandardScaler fitted strictly on 2017–2020 training data.
-- **Calibration & threshold:** Platt scaling (`sigmoid(0.911846 * logit - 0.133287)`) and Youden operating threshold (`0.11`) fitted strictly on the 2017–2020 validation split.
+## Model and evaluation
 
-| NHANES 2021–2023 external measure | Result | 95% bootstrap CI |
-|---|---:|---:|
-| ROC-AUC | 0.8033 | 0.7903–0.8189 |
-| Recall / sensitivity (at 0.11) | 0.8571 | 0.8329–0.8826 |
-| Specificity (at 0.11) | 0.5989 | 0.5867–0.6112 |
-| Accuracy | 0.6300 | 0.6188–0.6406 |
-| Precision | 0.2259 | — |
-| F1 | 0.3575 | — |
-| Brier score | 0.0919 | 0.0871–0.0970 |
+The selected candidate is regularised logistic regression with median
+imputation and standardisation fitted on training rows only. Its frozen
+threshold is 0.50 for descriptive cohort reporting and is not a user-facing
+cutoff.
 
-Confusion matrix (n=6,002): TN 3,163; FP 2,118; FN 103; TP 618.
+| 2025 external measure | Result |
+| --- | ---: |
+| ROC-AUC (95% CI) | 0.785 (0.783–0.787) |
+| Brier score (95% CI) | 0.112 (0.111–0.113) |
+| Precision at fixed threshold | 0.487 |
+| Recall at fixed threshold | 0.101 |
+| Specificity at fixed threshold | 0.981 |
 
-Subgroup ROC-AUC: Recorded Female **0.8147** (n=3,296), Recorded Male **0.7865** (n=2,706), Ages 18–44 **0.8466** (n=2,119), Ages 45–64 **0.7605** (n=1,975), Ages 65+ **0.7291** (n=1,908).
+The age-65-plus subgroup had lower ROC-AUC (0.70) than the 18–44 subgroup
+(0.80). Recorded-female and recorded-male subgroup ROC-AUC values were 0.78
+and 0.79, respectively.
 
 ## Key limitations
 
-1. Cross-sectional exam prevalence, not prospective incidence.
-2. High-sensitivity Youden threshold (`0.11`) produces substantial false positives (precision 0.2259).
-3. Unweighted sample estimates; not clinically validated outside NHANES.
-4. Reproducibility script: `scripts/train_nhanes_models.ts`.
+1. BRFSS is self-reported cross-sectional survey data, not a clinical cohort.
+2. The endpoint is recorded existing status, not undiagnosed disease or future
+   onset.
+3. Raw model outputs are not approved personal probabilities.
+4. The fixed threshold misses most recorded cases, so it must not be used for
+   screening or an individual health decision.
+5. The module does not replace clinical assessment or appropriate testing.
+
+## Reproducibility
+
+- Candidate artifact: `artifacts/diabetes_brfss/v0.2.0_candidate/model_pipeline.joblib`
+- SHA-256:
+  `b5135fa4f2dfbd8f17dde55779995415b12b5168ad62adc3bf450beb449b4071`
+- Protocol: `training/diabetes_brfss/PROTOCOL.md`
+- Final evidence review: `training/diabetes_brfss/V0_2_REVIEW.md`
