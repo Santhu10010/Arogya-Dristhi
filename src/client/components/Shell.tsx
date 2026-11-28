@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import type { AuthUser, DomainKey } from '../../shared/types';
+import type { RevealOrigin, ThemeMode } from '../themeReveal';
 
 export type RouteKey = 'home' | 'cardiovascular' | 'diabetes' | 'lifestyle' | 'about';
 
@@ -39,7 +40,7 @@ export function Shell({
   onNavigate,
   onOpenAbout,
   themeMode,
-  onToggleTheme,
+  onChangeTheme,
   user,
   onSignOut,
   showNavLinks = true,
@@ -48,8 +49,8 @@ export function Shell({
   activeRoute: RouteKey;
   onNavigate: (route: RouteKey) => void;
   onOpenAbout?: (domainKey: DomainKey) => void;
-  themeMode: 'light' | 'dark';
-  onToggleTheme: () => void;
+  themeMode: ThemeMode;
+  onChangeTheme: (theme: ThemeMode, origin: RevealOrigin) => void;
   user: AuthUser | null;
   onSignOut?: () => void;
   showNavLinks?: boolean;
@@ -72,10 +73,15 @@ export function Shell({
     }
   };
 
-  const handleSetTheme = (target: 'light' | 'dark') => {
-    if (themeMode !== target) {
-      onToggleTheme();
+  const handleSetTheme = (target: ThemeMode, event: React.MouseEvent<HTMLButtonElement>) => {
+    if (themeMode === target) return;
+    // Keyboard-generated clicks have no pointer position.
+    if (event.detail === 0) {
+      const button = event.currentTarget.getBoundingClientRect();
+      onChangeTheme(target, { x: button.left + button.width / 2, y: button.top + button.height / 2 });
+      return;
     }
+    onChangeTheme(target, { x: event.clientX, y: event.clientY });
   };
 
   const initials = user?.email
@@ -185,7 +191,7 @@ export function Shell({
             >
               <button
                 type="button"
-                onClick={() => handleSetTheme('light')}
+                onClick={(event) => handleSetTheme('light', event)}
                 aria-pressed={themeMode === 'light'}
                 aria-label="Light mode"
                 className="inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-[6px] border-0 cursor-pointer text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors"
@@ -200,7 +206,7 @@ export function Shell({
               </button>
               <button
                 type="button"
-                onClick={() => handleSetTheme('dark')}
+                onClick={(event) => handleSetTheme('dark', event)}
                 aria-pressed={themeMode === 'dark'}
                 aria-label="Dark mode"
                 className="inline-flex items-center gap-1 min-h-[36px] px-2.5 rounded-[6px] border-0 cursor-pointer text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors"

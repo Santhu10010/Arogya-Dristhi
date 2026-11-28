@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import {
   fetchDomains,
   getAuthConfig,
@@ -17,6 +17,7 @@ import { DiabetesPage } from './client/pages/DiabetesPage';
 import { HomePage } from './client/pages/HomePage';
 import { IntroPage } from './client/pages/IntroPage';
 import { LifestylePage } from './client/pages/LifestylePage';
+import { revealTheme, type RevealOrigin, type ThemeMode } from './client/themeReveal';
 import type { AuthUser, DomainKey, ModuleDetails } from './shared/types';
 
 export function App() {
@@ -24,7 +25,7 @@ export function App() {
   const finishOpening = useCallback(() => setOpeningComplete(true), []);
   const [signInAnimation, setSignInAnimation] = useState(false);
   const finishSignInAnimation = useCallback(() => setSignInAnimation(false), []);
-  const [themeMode, setThemeMode] = useState<'light' | 'dark'>('light');
+  const [themeMode, setThemeMode] = useState<ThemeMode>('light');
   const [introDismissed, setIntroDismissed] = useState(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('autostart') === '1';
@@ -42,9 +43,13 @@ export function App() {
   const [aboutInitialDomain, setAboutInitialDomain] = useState<DomainKey>('cardiovascular');
   const [signOutDialogOpen, setSignOutDialogOpen] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-theme', themeMode);
   }, [themeMode]);
+
+  const handleThemeChange = (theme: ThemeMode, origin: RevealOrigin) => {
+    revealTheme(origin, () => setThemeMode(theme));
+  };
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -142,7 +147,7 @@ export function App() {
         activeRoute="home"
         onNavigate={setActiveRoute}
         themeMode={themeMode}
-        onToggleTheme={() => setThemeMode((t) => (t === 'light' ? 'dark' : 'light'))}
+        onChangeTheme={handleThemeChange}
         user={null}
         showNavLinks={false}
       >
@@ -159,7 +164,7 @@ export function App() {
         activeRoute="home"
         onNavigate={setActiveRoute}
         themeMode={themeMode}
-        onToggleTheme={() => setThemeMode((t) => (t === 'light' ? 'dark' : 'light'))}
+        onChangeTheme={handleThemeChange}
         user={null}
         showNavLinks={false}
       >
@@ -178,7 +183,7 @@ export function App() {
       onNavigate={setActiveRoute}
       onOpenAbout={openAboutForDomain}
       themeMode={themeMode}
-      onToggleTheme={() => setThemeMode((t) => (t === 'light' ? 'dark' : 'light'))}
+      onChangeTheme={handleThemeChange}
       user={user}
       onSignOut={() => setSignOutDialogOpen(true)}
       showNavLinks
