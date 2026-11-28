@@ -20,8 +20,13 @@ def test_all_three_verified_experimental_modules_are_available():
     assert set(modules) == {"cardiovascular", "diabetes", "lifestyle"}
     assert all(item["is_available"] for item in modules.values())
     assert all(item["model"]["probability_calibrated"] is False for item in modules.values())
-    assert modules["diabetes"]["release_decision"] == "in_review"
-    assert modules["diabetes"]["is_published"] is False
+    diabetes = modules["diabetes"]
+    assert diabetes["model_version"] == "0.3.0-experimental"
+    assert diabetes["release_decision"] == "approved"
+    assert diabetes["is_published"] is True
+    assert [item["evaluation_stage"] for item in diabetes["evaluations"]] == [
+        "exploratory_test", "temporal_test", "external_test",
+    ]
     lifestyle = modules["lifestyle"]
     assert lifestyle["model_version"] == "3.0.0-experimental"
     assert lifestyle["model"]["threshold_value"] is None

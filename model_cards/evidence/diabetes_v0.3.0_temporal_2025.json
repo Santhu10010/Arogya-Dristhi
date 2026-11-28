@@ -1,0 +1,107 @@
+{
+  "scikit_learn_version": "1.9.1",
+  "artifact_sha256": "c5fac88deb8442e620d1f8b6f45271badb0977f1483ba711510ffffa09ae1782",
+  "source": {
+    "url": "https://www.cdc.gov/brfss/annual_data/2025/files/LLCP2025XPT.zip",
+    "archive_sha256": "d26a8b391aa2966b58dc2a3ffddf8da050e9f38eb143d0f5ca7b3d21ece08f98"
+  },
+  "source_records": 356158,
+  "protocol": "BRFSS 2025 evaluation of fixed BRFSS 2021\u20132022 pipeline at the unchanged 0.5 threshold.",
+  "limitations": "The 2025 cohort was previously evaluated for the v0.2 candidate. This is unweighted same-survey temporal evidence, not an independent clinical validation. The endpoint is self-reported prior diagnosis; the score is not a personal probability.",
+  "test": {
+    "sample_count": 342539,
+    "positive_count": 51827,
+    "threshold": 0.5,
+    "accuracy": 0.8503528065417368,
+    "precision": 0.5345858240819812,
+    "recall": 0.08455052385822062,
+    "specificity": 0.9868770466991387,
+    "roc_auc": 0.7948727279923959,
+    "average_precision": 0.3831995474658967,
+    "confusion_matrix": {
+      "tn": 286897,
+      "fp": 3815,
+      "fn": 47445,
+      "tp": 4382
+    },
+    "calibration_assessment": {
+      "brier_score": 0.10918626586216679,
+      "constant_observed_fraction_brier": 0.12841003914533594,
+      "mean_score": 0.14758473800381655,
+      "observed_fraction": 0.15130247942570044,
+      "equal_width_reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 168055,
+          "mean_score": 0.036339149434082764,
+          "observed_fraction": 0.03926095623456607
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 72973,
+          "mean_score": 0.1467253034448006,
+          "observed_fraction": 0.15604401627999398
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 47650,
+          "mean_score": 0.24661911245448292,
+          "observed_fraction": 0.253305351521511
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 28626,
+          "mean_score": 0.34611448601625505,
+          "observed_fraction": 0.34912317473625376
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 17038,
+          "mean_score": 0.44493380007083266,
+          "observed_fraction": 0.43408850804084986
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 7160,
+          "mean_score": 0.5378235553349598,
+          "observed_fraction": 0.5216480446927374
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 1031,
+          "mean_score": 0.6250794594884184,
+          "observed_fraction": 0.6226964112512124
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 6,
+          "mean_score": 0.7062658286604409,
+          "observed_fraction": 0.8333333333333334
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "mean_score": null,
+          "observed_fraction": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "mean_score": null,
+          "observed_fraction": null
+        }
+      ],
+      "recalibrated": false
+    }
+  }
+}

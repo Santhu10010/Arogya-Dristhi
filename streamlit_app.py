@@ -268,7 +268,7 @@ def assessment(module, max_upload_mb):
     st.write(module["ui"]["public_target_summary"])
     st.warning(NOTICE)
     if domain == "diabetes":
-        st.warning("BRFSS research candidate: at its evaluated threshold, it missed about nine in ten positive survey respondents. This is not a screening or diagnostic tool.")
+        st.warning("The Diabetes model misses most recorded cases at its study cutoff. Use it only as an academic demonstration.")
     if not module["is_available"]:
         st.info(module["ui"]["unavailable_message"])
         return

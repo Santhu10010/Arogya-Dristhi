@@ -23,14 +23,14 @@ The trained model artifacts are kept outside Git. A fresh clone can open the app
 | Module | Model artifact |
 | --- | --- |
 | Cardiovascular | `artifacts/cardiovascular/v1.0.0/model_pipeline.joblib` |
-| Diabetes | `artifacts/diabetes_brfss/v0.2.0_candidate/model_pipeline.joblib` |
+| Diabetes | `artifacts/diabetes_brfss/v0.3.0_experimental/model_pipeline.joblib` |
 | Lifestyle | `artifacts/lifestyle/v3.0.0_candidate/model_pipeline.joblib` |
 
 Keep each accompanying `evaluation_report.json` beside its model if supplied. The application checks model hashes against the manifests in `config/modules/`.
 
 Lifestyle uses the trained NHANES v3.0.0-experimental gradient-boosting model with ten inputs and local SHAP and LIME explanations. The target is fair or poor self-rated general health. Its exploratory historical evaluation had ROC-AUC 0.719 and recall 27.8% at the descriptive 0.5 cutoff. See the [Lifestyle model card](model_cards/lifestyle.md) for the study limits.
 
-The diabetes demonstration uses the BRFSS v0.2 research candidate, which remains in review. It models self-reported existing diabetes status, not future onset. At the evaluated 0.5 threshold, recall was approximately 10%; it must not be used for screening or individual health decisions. LIME is unavailable because the candidate has no recorded background sample.
+The diabetes demonstration uses the same BRFSS v0.3.0-experimental model and evaluation cohorts as the React edition. It models self-reported existing diabetes status. At the 0.5 reporting cutoff, recall was 8.5% in BRFSS 2025 and 7.1% in external NHANES 2005–2006. See the [Diabetes model card](model_cards/diabetes.md) for all cohort metrics and limitations.
 
 The services bind to localhost. Inputs, uploads, and results are temporary and cleared from Streamlit session state on sign-out.
 

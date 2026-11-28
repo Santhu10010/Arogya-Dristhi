@@ -1,0 +1,93 @@
+{
+  "edition": "Streamlit",
+  "model_version": "0.2.0-candidate",
+  "artifact_sha256": "b5135fa4f2dfbd8f17dde55779995415b12b5168ad62adc3bf450beb449b4071",
+  "scikit_learn_version": "1.9.1",
+  "target": "Self-reported clinician-diagnosed diabetes status, DIABETE4 1 versus 3",
+  "selection_cohort": {
+    "year": 2024,
+    "url": "https://www.cdc.gov/brfss/annual_data/2024/files/LLCP2024XPT.zip",
+    "archive_sha256": "d33de91a584e866f657d29b1d5b51b5672467286ed22d021e36ee3c7b4d712a4"
+  },
+  "evaluation_cohort": {
+    "year": 2025,
+    "url": "https://www.cdc.gov/brfss/annual_data/2025/files/LLCP2025XPT.zip",
+    "archive_sha256": "d26a8b391aa2966b58dc2a3ffddf8da050e9f38eb143d0f5ca7b3d21ece08f98"
+  },
+  "selection_rule": "On BRFSS 2024, choose the lowest finite score cutoff that yields at least 90% specificity. Apply frozen cutoff to BRFSS 2025.",
+  "selection_specificity_floor": 0.9,
+  "development": {
+    "n": 441934,
+    "positive_count": 65809,
+    "roc_auc": 0.7898126891188946,
+    "average_precision": 0.36496381692091456,
+    "current": {
+      "cutoff": 0.5,
+      "accuracy": 0.8505342426697199,
+      "precision": 0.49056894295172837,
+      "recall": 0.09682566214347582,
+      "specificity": 0.9824074443336657,
+      "f1": 0.16172999314703418,
+      "confusion_matrix": {
+        "tn": 369508,
+        "fp": 6617,
+        "fn": 59437,
+        "tp": 6372
+      }
+    },
+    "comparison": {
+      "cutoff": 0.2849580140084345,
+      "accuracy": 0.821656627460209,
+      "precision": 0.3954706912901619,
+      "recall": 0.3738850309228221,
+      "specificity": 0.9000013293452974,
+      "f1": 0.3843750488182088,
+      "confusion_matrix": {
+        "tn": 338513,
+        "fp": 37612,
+        "fn": 41204,
+        "tp": 24605
+      }
+    }
+  },
+  "evaluation": {
+    "n": 342539,
+    "positive_count": 51827,
+    "roc_auc": 0.7850430395397365,
+    "average_precision": 0.36042286565886134,
+    "current": {
+      "cutoff": 0.5,
+      "accuracy": 0.8478538210247593,
+      "precision": 0.48650667662713604,
+      "recall": 0.10052675246493141,
+      "specificity": 0.9810843721621398,
+      "f1": 0.16662402456185238,
+      "confusion_matrix": {
+        "tn": 285213,
+        "fp": 5499,
+        "fn": 46617,
+        "tp": 5210
+      }
+    },
+    "comparison": {
+      "cutoff": 0.2849580140084345,
+      "accuracy": 0.8160589013221852,
+      "precision": 0.38850771869639794,
+      "recall": 0.3758465664614969,
+      "specificity": 0.8945382371556729,
+      "f1": 0.38207227970381996,
+      "confusion_matrix": {
+        "tn": 260053,
+        "fp": 30659,
+        "fn": 32348,
+        "tp": 19479
+      }
+    }
+  },
+  "limitations": [
+    "Unweighted survey results for an academic cutoff comparison.",
+    "2025 was previously evaluated in this project; it was excluded from this cutoff selection.",
+    "Survey-year shift can change achieved specificity.",
+    "No artifact, score calibration, or application cutoff was changed. No screening or referral use is established."
+  ]
+}
