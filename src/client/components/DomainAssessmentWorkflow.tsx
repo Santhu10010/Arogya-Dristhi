@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { extractReport, runPredictionRequest } from '../api';
 import { Alert, Badge, Card, HorizontalSignedChart } from './UiPrimitives';
+import { StudyComparisonCard } from './StudyComparisonCard';
 import demoInputs from '../../../config/demo_inputs.json';
 import type { DomainKey, FeatureDefinition, ModuleDetails, PredictionResult } from '../../shared/types';
 import type { RouteKey } from './Shell';
@@ -38,29 +39,6 @@ function formatInputHelp(feature: FeatureDefinition): string {
     parts.push(`Accepted range: ${feature.minimum_value} to ${feature.maximum_value}${unit}.`);
   }
   return parts.filter(Boolean).join(' ').trim();
-}
-
-function getPredictionOutputDisplay(
-  output: PredictionResult['output'],
-  _module: ModuleDetails,
-): {
-  label: string;
-  displayValue: string;
-  note: string;
-} {
-  const val = Number(output.value);
-  if (val >= 0 && val <= 1) {
-    return {
-      label: 'Experimental academic-demo model score',
-      displayValue: `${(val * 100).toFixed(1)}%`,
-      note: 'Scaled from the model output for demonstration. This is not a probability, diagnosis, future-risk estimate, or medical recommendation.',
-    };
-  }
-  return {
-    label: 'Experimental academic-demo model score',
-    displayValue: val.toFixed(4),
-    note: 'This is not a probability, diagnosis, future-risk estimate, or medical recommendation.',
-  };
 }
 
 function validateFeatureValues(
@@ -974,7 +952,7 @@ export function DomainAssessmentWorkflow({
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-[24px] font-bold leading-[1.25] m-0">
-                  Your model estimate and factor explanation
+                  Your study comparison and explanation
                 </h2>
                 <span className="text-[13px] font-mono-code" style={{ color: 'var(--ad-muted)' }}>
                   Model v{result.model_version} · Experimental academic demo
@@ -982,84 +960,9 @@ export function DomainAssessmentWorkflow({
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                {/* 5 Cols: Primary Estimate Card + Score Spectrum Bar + Values Used */}
+                {/* 5 Cols: Study comparison and input values */}
                 <div className="lg:col-span-5 space-y-4">
-                  <Card status="warning">
-                    {(() => {
-                      const out = getPredictionOutputDisplay(result.output, module);
-                      const numVal = Number(result.output.value);
-                      const pct = Math.max(0, Math.min(100, numVal * 100));
-                      const cutoffPct =
-                        module.model.threshold_value !== null
-                          ? Math.max(0, Math.min(100, module.model.threshold_value * 100))
-                          : null;
-
-                      return (
-                        <div className="space-y-4">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span
-                              className="text-[12px] font-semibold uppercase tracking-wider"
-                              style={{ color: 'var(--ad-muted)' }}
-                            >
-                              {out.label}
-                            </span>
-                            {cutoffPct !== null && (
-                              <Badge
-                                text={
-                                  pct >= cutoffPct
-                                    ? `Above ${cutoffPct.toFixed(0)}% cutoff`
-                                    : `Below ${cutoffPct.toFixed(0)}% cutoff`
-                                }
-                                variant={pct >= cutoffPct ? 'warning' : 'success'}
-                              />
-                            )}
-                          </div>
-
-                          <p className="text-[42px] font-bold font-mono-code tabular-nums leading-[1.08] m-0" style={{ color: 'var(--ad-primary)' }}>
-                            {out.displayValue}
-                          </p>
-
-                          {/* Spectrum Bar */}
-                          {numVal >= 0 && numVal <= 1 && (
-                            <div className="ad-panel-low p-3 space-y-2">
-                              <div className="flex justify-between text-[11px] font-mono-code" style={{ color: 'var(--ad-muted)' }}>
-                                <span>0% (Lower)</span>
-                                {cutoffPct !== null && (
-                                  <span style={{ color: 'var(--ad-primary)' }}>
-                                    Operating cutoff {cutoffPct.toFixed(0)}%
-                                  </span>
-                                )}
-                                <span>100% (Higher)</span>
-                              </div>
-                              <div
-                                className="relative w-full h-3 rounded-full overflow-hidden"
-                                style={{ backgroundColor: 'var(--ad-surface-high)' }}
-                              >
-                                {cutoffPct !== null && (
-                                  <div
-                                    aria-hidden="true"
-                                    className="absolute top-0 bottom-0 w-0.5 z-10"
-                                    style={{ left: `${cutoffPct}%`, backgroundColor: 'var(--ad-text)' }}
-                                  />
-                                )}
-                                <div
-                                  className="h-full rounded-full"
-                                  style={{ width: `${pct}%`, backgroundColor: 'var(--ad-primary)' }}
-                                />
-                              </div>
-                            </div>
-                          )}
-
-                          <p className="text-[14px] m-0 leading-relaxed">
-                            <strong>Target:</strong> {result.target_name}
-                          </p>
-                          <p className="text-[13px] m-0 leading-relaxed" style={{ color: 'var(--ad-muted)' }}>
-                            {out.note}
-                          </p>
-                        </div>
-                      );
-                    })()}
-                  </Card>
+                  <StudyComparisonCard result={result} features={featureLabelMap} />
 
                   <Card>
                     <button

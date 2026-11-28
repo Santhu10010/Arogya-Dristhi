@@ -19,6 +19,7 @@ except ImportError:
     np = None
 
 from src.healthintel.services.model_registry import registry
+from src.healthintel.services.study_comparison import compare_with_study
 from src.healthintel.domain.schemas import create_schema_from_manifest
 from config.settings import settings
 
@@ -115,6 +116,7 @@ class PredictionService:
                 "calibrated": is_calibrated,
             },
             "values_used": inputs,
+            "study_comparison": compare_with_study(domain_key, model_config.get("artifact_sha256"), score),
             "explanation": explanation,
             "lime_explanation": lime_explanation,
             "limitations": module.limitations,

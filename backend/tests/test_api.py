@@ -44,6 +44,10 @@ def test_python_backed_predictions_use_experimental_score_labels():
         result = response.json()
         assert result["output"]["label"] == "Experimental academic-demo model score"
         assert result["output"]["calibrated"] is False
+        comparison = result["study_comparison"]
+        assert 0 <= comparison["percent"] <= 100
+        assert comparison["sample_count"] == {"cardiovascular": 61, "diabetes": 342539, "lifestyle": 8956}[domain]
+        assert comparison["band_label"] and comparison["cohort_label"]
         assert result["explanation"]["features"]
         if domain == "lifestyle":
             assert result["model_version"] == "3.0.0-experimental"

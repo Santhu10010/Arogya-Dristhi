@@ -165,6 +165,13 @@ export interface PredictionResult {
     calibrated: boolean;
   };
   values_used: Record<string, number | string>;
+  study_comparison?: {
+    percent: number;
+    band_label: string;
+    cohort_label: string;
+    sample_count: number;
+    target_summary: string;
+  } | null;
   explanation: {
     method: string;
     scope: string;
