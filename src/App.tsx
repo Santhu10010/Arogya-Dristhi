@@ -23,8 +23,8 @@ import type { AuthUser, DomainKey, ModuleDetails } from './shared/types';
 export function App() {
   const [openingComplete, setOpeningComplete] = useState(false);
   const finishOpening = useCallback(() => setOpeningComplete(true), []);
-  const [signInAnimation, setSignInAnimation] = useState(false);
-  const finishSignInAnimation = useCallback(() => setSignInAnimation(false), []);
+  const [sessionAnimation, setSessionAnimation] = useState(false);
+  const finishSessionAnimation = useCallback(() => setSessionAnimation(false), []);
   const [themeMode, setThemeMode] = useState<ThemeMode>('light');
   const [introDismissed, setIntroDismissed] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -112,16 +112,22 @@ export function App() {
   }, [user, loadDomains]);
 
   const handleSignedIn = (signedInUser: AuthUser) => {
-    setSignInAnimation(true);
+    setSessionAnimation(true);
     setUser(signedInUser);
     setActiveRoute('home');
   };
 
   const handleConfirmSignOut = async () => {
     setSignOutDialogOpen(false);
-    await signOut();
+    try {
+      await signOut();
+    } catch {
+      // The sign-out request clears the local token even when the API is unreachable.
+    }
     setUser(null);
     setActiveRoute('home');
+    setIntroDismissed(true);
+    setSessionAnimation(true);
   };
 
   const openAboutForDomain = (domainKey: DomainKey) => {
@@ -133,8 +139,8 @@ export function App() {
     return <OpeningAnimation onComplete={finishOpening} />;
   }
 
-  if (signInAnimation && user) {
-    return <OpeningAnimation onComplete={finishSignInAnimation} />;
+  if (sessionAnimation) {
+    return <OpeningAnimation onComplete={finishSessionAnimation} />;
   }
 
   if (!introDismissed && !user) {
