@@ -112,6 +112,30 @@ versioned aggregate report contains source checksums, missingness, confusion
 matrices and reliability bins in
 `model_cards/evidence/diabetes_v0.3.0_external_nhanes_2005_2006.json`.
 
+## Cutoff comparison
+
+The frozen v0.3.0 model shared by React and Streamlit was scored on BRFSS 2024 to choose the lowest
+cutoff that achieved at least 90% specificity. That cutoff (0.309073)
+was applied without adjustment to BRFSS 2025. The 2025 survey was
+previously evaluated in this project and was excluded from cutoff selection.
+
+| BRFSS 2025, 342,539 records | Current 0.5 | Comparison 0.309073 |
+| --- | ---: | ---: |
+| Recall | 8.5% | 39.9% |
+| Specificity | 98.7% | 89.8% |
+| Precision | 53.5% | 41.0% |
+| F1 | 0.146 | 0.404 |
+| Recorded cases detected | 4,382 | 20,676 |
+| False positives | 3,815 | 29,738 |
+
+ROC-AUC was 0.795 at both cutoffs. This is an unweighted academic
+comparison. The live app retains its 0.5 cutoff.
+
+See the [aggregate report](evidence/diabetes_cutoff_comparison.json).
+Run the comparison for both checked-out editions from the React project root
+with `python -m training.diabetes_brfss.evaluate_cutoffs --streamlit-root "<Streamlit project folder>"`.
+Both editions need their registered model files and saved evaluation reports.
+
 ## Key limitations
 
 1. BRFSS is self-reported cross-sectional survey data, not a clinical cohort.

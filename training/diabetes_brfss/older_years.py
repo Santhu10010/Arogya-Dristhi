@@ -19,7 +19,7 @@ FEATURES = ['age_group', 'recorded_sex', 'bmi', 'current_smoker', 'leisure_time_
 NEEDED = ['DIABETE4', '_AGEG5YR', 'SEXVAR', '_BMI5', '_SMOKER3', '_TOTINDA', 'GENHLTH', 'PHYSHLTH', 'MENTHLTH']
 
 
-def obtain(year):
+def obtain(year, columns=NEEDED):
     DATA.mkdir(parents=True, exist_ok=True)
     archive = DATA / f'LLCP{year}XPT.zip'
     url = f'https://www.cdc.gov/brfss/annual_data/{year}/files/LLCP{year}XPT.zip'
@@ -34,10 +34,10 @@ def obtain(year):
         chunks = []
         with zipped.open(names[0]) as file:
             for chunk in pd.read_sas(file, format='xport', chunksize=25000):
-                missing = set(NEEDED) - set(chunk.columns)
+                missing = set(columns) - set(chunk.columns)
                 if missing:
                     raise ValueError(f'{year}: missing columns {sorted(missing)}')
-                chunks.append(chunk[NEEDED])
+                chunks.append(chunk[list(columns)])
         return pd.concat(chunks, ignore_index=True), {'url':url, 'archive_sha256':digest}
 
 
