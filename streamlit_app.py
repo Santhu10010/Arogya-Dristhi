@@ -235,14 +235,45 @@ def input_table(values, features):
 
 
 def show_result(result, features):
-    st.metric(result["output"]["label"], f'{result["output"]["value"]:.4f}', border=True)
-    st.caption(f'{result["target_name"]} · Version {result["model_version"]}')
+    comparison = result.get("study_comparison")
+    with st.container(border=True):
+        if comparison:
+            st.subheader(comparison["band_label"])
+            st.metric("Study comparison", f'{comparison["percent"]}%')
+            st.write(
+                "Approximate share of model scores at or below this result in the "
+                f'{comparison["cohort_label"]} ({comparison["sample_count"]:,} records).'
+            )
+        else:
+            st.subheader("Study comparison unavailable")
+        st.markdown("**What the model studied**")
+        st.write(comparison["target_summary"] if comparison else result["target_name"])
+        influences = sorted(
+            (
+                item for item in result["explanation"]["features"]
+                if item["direction"] != "neutral" and item["contribution"] != 0
+            ),
+            key=lambda item: abs(item["contribution"]),
+            reverse=True,
+        )[:3]
+        if influences:
+            st.markdown("**What influenced this result**")
+            for item in influences:
+                label = features[item["feature_key"]]["display_label"]
+                direction = "higher" if item["direction"] == "increased_model_output" else "lower"
+                st.markdown(f"- {label} pushed the model score {direction}.")
+        st.caption("This is a comparison of model outputs. It does not estimate your chance of having or developing a condition.")
+        with st.expander("Technical details"):
+            st.write(f'Experimental model score: {result["output"]["value"]:.4f}.')
+            st.caption(f'Model version {result["model_version"]}')
+            if comparison:
+                st.write("The comparison uses scores grouped in steps of 0.001 and rounds the percentage to a whole number.")
     st.warning(NOTICE)
     for key in ("explanation", "lime_explanation"):
         explanation = result.get(key)
         if not explanation:
             continue
-        with st.expander(explanation["method"], expanded=key == "explanation"):
+        with st.expander(explanation["method"]):
             st.caption(explanation["scope"])
             rows = [
                 {"Feature": features[item["feature_key"]]["display_label"],

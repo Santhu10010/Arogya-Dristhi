@@ -502,6 +502,7 @@ report: <supported structured report file bytes>
 
 - **Errors:** 400 MALFORMED_BODY_OR_DOMAIN; 404 DOMAIN_NOT_FOUND_OR_MODEL_NOT_FOUND; 409 MODEL_UNAVAILABLE_OR_EVIDENCE_GATE_BLOCKED; 415 UNSUPPORTED_CONTENT_TYPE; 422 INPUT_VALIDATION_FAILED_OR_CONFIRMATION_REQUIRED; 429 RATE_LIMITED; 500 INFERENCE_OR_EXPLANATION_FAILED; 503 MODEL_ARTIFACT_UNAVAILABLE.
 - **Safety:** Output is a score/class unless the model contract declares a calibrated probability. Include probability=true only when output_kind is probability and calibration evidence is approved. Never return treatment advice or a diagnosis. Use a generic error for internal artifact failures; do not disclose filesystem paths or internals.
+- **Study comparison:** The local demo API can also return `study_comparison` with a whole-number percentage, a plain-language band, the reference cohort label and size, and the outcome studied. The percentage describes the share of cohort model outputs at or below the example output after grouping in steps of 0.001. It is a score rank, not a personal probability. When a matching aggregate reference is unavailable, this field is null and the original model output remains available in technical details.
 
 ## 5. Status code and error catalog
 
