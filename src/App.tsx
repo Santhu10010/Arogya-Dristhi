@@ -8,6 +8,7 @@ import {
   verifySession,
 } from './client/api';
 import { Shell, type RouteKey } from './client/components/Shell';
+import { OpeningAnimation } from './client/components/OpeningAnimation';
 import { Alert, Card, ConfirmDialog } from './client/components/UiPrimitives';
 import { AboutPage } from './client/pages/AboutPage';
 import { AuthPage } from './client/pages/AuthPage';
@@ -19,6 +20,10 @@ import { LifestylePage } from './client/pages/LifestylePage';
 import type { AuthUser, DomainKey, ModuleDetails } from './shared/types';
 
 export function App() {
+  const [openingComplete, setOpeningComplete] = useState(false);
+  const finishOpening = useCallback(() => setOpeningComplete(true), []);
+  const [signInAnimation, setSignInAnimation] = useState(false);
+  const finishSignInAnimation = useCallback(() => setSignInAnimation(false), []);
   const [themeMode, setThemeMode] = useState<'light' | 'dark'>('light');
   const [introDismissed, setIntroDismissed] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -102,6 +107,7 @@ export function App() {
   }, [user, loadDomains]);
 
   const handleSignedIn = (signedInUser: AuthUser) => {
+    setSignInAnimation(true);
     setUser(signedInUser);
     setActiveRoute('home');
   };
@@ -117,6 +123,14 @@ export function App() {
     setAboutInitialDomain(domainKey);
     setActiveRoute('about');
   };
+
+  if (!openingComplete) {
+    return <OpeningAnimation onComplete={finishOpening} />;
+  }
+
+  if (signInAnimation && user) {
+    return <OpeningAnimation onComplete={finishSignInAnimation} />;
+  }
 
   if (!introDismissed && !user) {
     return <IntroPage onContinue={() => setIntroDismissed(true)} />;

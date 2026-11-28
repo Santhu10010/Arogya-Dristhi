@@ -5,16 +5,14 @@ import type { ModuleDetails } from '../../shared/types';
 import type { RouteKey } from '../components/Shell';
 
 const DIABETES_CATEGORY_LABELS: Record<string, Record<number, string>> = {
-  sex: { 0: 'Female', 1: 'Male' },
-  hypertension_history: { 0: 'No', 1: 'Yes' },
-  general_health: {
-    1: 'Excellent',
-    2: 'Very good',
-    3: 'Good',
-    4: 'Fair',
-    5: 'Poor',
+  age_group: {
+    1: '18–24', 2: '25–29', 3: '30–34', 4: '35–39', 5: '40–44', 6: '45–49', 7: '50–54',
+    8: '55–59', 9: '60–64', 10: '65–69', 11: '70–74', 12: '75–79', 13: '80+',
   },
-  current_smoker: { 0: 'No (non-smoker / former)', 1: 'Yes (current smoker)' },
+  recorded_sex: { 0: 'Female', 1: 'Male' },
+  current_smoker: { 0: 'No', 1: 'Yes' },
+  leisure_time_activity: { 0: 'No', 1: 'Yes' },
+  general_health: { 1: 'Excellent', 2: 'Very good', 3: 'Good', 4: 'Fair', 5: 'Poor' },
 };
 
 export function DiabetesPage({
@@ -31,9 +29,9 @@ export function DiabetesPage({
       module={module}
       icon={<Droplets size={28} aria-hidden="true" style={{ color: 'var(--ad-primary)' }} />}
       categoryLabels={DIABETES_CATEGORY_LABELS}
-      nonDiagnosticTitle="This check does not diagnose diabetes"
-      nonDiagnosticMessage="It estimates non-laboratory patterns linked to elevated glycohemoglobin (HbA1c >= 6.5%) in CDC NHANES adults. Only laboratory HbA1c or glucose testing interpreted by a clinician can diagnose diabetes or prediabetes."
-      snapshotSubtitle={`Measured once on untouched CDC NHANES 2021–2023 adults (n=${module.evaluations[0]?.sample_count ?? 6002}). Calibration was fitted on NHANES 2017–March 2020 (Brier 0.0919).`}
+      nonDiagnosticTitle="Experimental all-adult survey-model demonstration"
+      nonDiagnosticMessage="This BRFSS model was developed for an all-adult U.S. survey cohort, including recorded female and male categories. Its fixed threshold has low recall, so it cannot classify, screen, diagnose, reassure, or guide medical decisions for an individual."
+      snapshotSubtitle={`Exploratory, unweighted BRFSS 2023 evaluation (n=${module.evaluations[0]?.sample_count ?? 'not available'}); previously used in this project, not a final independent test. ROC-AUC is not an individual probability or diagnosis.`}
       onNavigate={onNavigate}
       onOpenAbout={onOpenAbout}
     />

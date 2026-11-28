@@ -148,7 +148,7 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
   const isDiabetesLearning = module.domain_key === 'diabetes' && !module.is_available;
 
   const badgeText = isLifestyleGated
-    ? 'Sleep Habits Learning Module — In Progress'
+    ? 'Lifestyle Learning Module — In Progress'
     : isDiabetesLearning
       ? 'Diabetes Patterns Learning Module — In Review'
       : module.is_available
@@ -158,6 +158,10 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
   const badgeVariant = !module.is_available ? 'warning' : 'success';
 
   const evalItem = module.evaluations[0];
+  const additionalEvaluations = module.evaluations.slice(1).filter(
+    (evaluation) => evaluation.evaluation_stage === 'external_test' || evaluation.evaluation_stage === 'temporal_test',
+  );
+  const legacyFormula = evalItem?.metrics_status === 'source_reported_not_independently_reproduced';
   const metricValues: Record<string, number> = {};
   if (evalItem?.metrics) {
     for (const m of evalItem.metrics) {
@@ -212,7 +216,7 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
           title="This check is unavailable for personal predictions"
           message={
             isLifestyleGated
-              ? 'The sleep-habits learning module is still in progress because its external performance does not support personal estimates.'
+              ? module.ui.unavailable_message || 'The Lifestyle model is temporarily unavailable.'
               : isDiabetesLearning
                 ? 'The diabetes-patterns learning module is in review and intentionally has no personal-score workflow.'
                 : module.ui.unavailable_message || 'This check is temporarily unavailable.'
@@ -224,6 +228,10 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
       {/* Checklist summary */}
       <Card>
         <h3 className="text-[18px] font-semibold m-0 mb-3">Evidence gate &amp; release checklist</h3>
+        <p className="text-[13px] m-0 mb-3 leading-relaxed" style={{ color: 'var(--ad-muted)' }}>
+          {Object.values(module.evidence_checklist).filter(Boolean).length} of {Object.keys(module.evidence_checklist).length} checks completed for the active version.
+          {legacyFormula && ' The available Lifestyle formula has a separate demonstration approval. Training and evaluation evidence is still outstanding for that formula.'}
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-[14px]">
           {Object.entries(module.evidence_checklist).map(([key, done]) => (
             <div key={key} className="ad-panel-low px-3 py-2 flex items-center gap-2">
@@ -232,7 +240,8 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
               ) : (
                 <Clock size={16} aria-hidden="true" style={{ color: 'var(--ad-warning)' }} />
               )}
-              <span>{key.replace(/_/g, ' ')}</span>
+              <span>{key === 'external_evaluation_completed' ? 'independent external evaluation completed' : key.replace(/_/g, ' ')}</span>
+              <span className="sr-only">{done ? 'Complete' : 'Pending evidence'}</span>
             </div>
           ))}
         </div>
@@ -381,7 +390,7 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
             <p className="text-[14px] m-0 mb-3 leading-relaxed">
               {ext?.split_protocol ||
                 evalItem?.split_description ||
-                'Leakage-safe split protocol documented in module manifest.'}
+                'No verified split protocol is registered for this version.'}
             </p>
             {ext && (
               <div className="space-y-3">
@@ -414,7 +423,14 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
             <p className="text-[11px] font-mono-code uppercase tracking-wider m-0 mb-1" style={{ color: 'var(--ad-muted)' }}>
               Section 05 · Empirical Verification
             </p>
-            <h3 className="text-[19px] font-semibold m-0 mb-3">Selected Model &amp; Measured Metrics</h3>
+            <h3 className="text-[19px] font-semibold m-0 mb-3">
+              {legacyFormula ? 'Legacy Formula & Source-Reported Metrics' : 'Selected Model & Measured Metrics'}
+            </h3>
+            {evalItem?.metrics_notes && (
+              <p className="text-[13px] m-0 mb-3 leading-relaxed" style={{ color: 'var(--ad-muted)' }}>
+                {evalItem.metrics_notes}
+              </p>
+            )}
             <div className="ad-panel-low p-3.5 mb-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
               <div>
                 <div style={{ color: 'var(--ad-muted)' }}>Algorithm</div>
@@ -549,7 +565,7 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
 
         {/* Right: Analysis & Provenance Rail (4 Cols) */}
         <div className="xl:col-span-4 space-y-6">
-          <Card status={chartRows.length > 0 ? 'success' : 'warning'}>
+          <Card status={chartRows.length > 0 && !legacyFormula ? 'success' : 'warning'}>
             <h3 className="text-[18px] font-semibold m-0 mb-1.5">Performance Graph</h3>
             {chartRows.length > 0 ? (
               <>
@@ -587,7 +603,35 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
             </Card>
           )}
 
-          <Card status={module.evidence_checklist.calibration_assessed ? 'success' : 'warning'}>
+          {additionalEvaluations.map((evaluation) => (
+            <Card key={evaluation.evaluation_label ?? evaluation.evaluation_stage}>
+              <h3 className="text-[18px] font-semibold m-0 mb-2">{evaluation.evaluation_label}</h3>
+              <p className="text-[14px] m-0 mb-2 leading-relaxed">
+                {evaluation.sample_count?.toLocaleString()} eligible survey responses.
+              </p>
+              <dl className="grid grid-cols-2 gap-2 text-[14px] m-0 mb-3">
+                {[
+                  ['roc_auc', 'ROC-AUC'],
+                  ['recall', 'Recall at the fixed cutoff'],
+                  ['specificity', 'Specificity'],
+                  ['brier_score', 'Brier score'],
+                ].map(([key, label]) => {
+                  const value = evaluation.metrics?.find((metric) => metric.metric_key === key)?.metric_value;
+                  return (
+                    <div key={key}>
+                      <dt>{label}</dt>
+                      <dd className="m-0 font-semibold">{value?.toFixed(3) ?? 'Not reported'}</dd>
+                    </div>
+                  );
+                })}
+              </dl>
+              <p className="text-[13px] m-0 leading-relaxed" style={{ color: 'var(--ad-muted)' }}>
+                {evaluation.metrics_notes}
+              </p>
+            </Card>
+          ))}
+
+          <Card status={module.model.probability_calibrated ? 'success' : 'warning'}>
             <h3 className="text-[18px] font-semibold m-0 mb-2">Calibration and Uncertainty</h3>
             <p className="text-[14px] m-0 mb-2 leading-relaxed">
               This model outputs a <strong>{module.model.output_kind}</strong>,{' '}
@@ -605,8 +649,12 @@ function ModuleEvidenceView({ module }: { module: ModuleDetails }) {
           <Card status="success">
             <h3 className="text-[18px] font-semibold m-0 mb-2">Explanation Method</h3>
             <p className="text-[14px] m-0 mb-2 leading-relaxed">
-              Primary method: <strong>SHAP</strong> (SHapley Additive exPlanations) for compatible
-              tabular models, with secondary <strong>LIME</strong> local surrogate comparison.
+              {legacyFormula ? (
+                <>The fixed formula provides <strong>analytic input contributions</strong>. A trained-model SHAP or LIME explanation is unavailable for this version.</>
+              ) : (
+                <>Primary method: <strong>SHAP</strong> (SHapley Additive exPlanations) for compatible
+                tabular models, with secondary <strong>LIME</strong> local surrogate comparison.</>
+              )}
             </p>
             <p className="text-[13px] m-0 leading-relaxed" style={{ color: 'var(--ad-muted)' }}>
               Explanations describe which inputs influenced this model&apos;s output; they do not

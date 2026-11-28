@@ -1,0 +1,49 @@
+{
+  "status": "exploratory_previously_inspected_pooled_cycles",
+  "sample_count": 5737,
+  "positive_count": 314,
+  "features": [
+    "age_years",
+    "recorded_sex",
+    "bmi",
+    "waist_circumference_cm",
+    "systolic_bp_mmhg",
+    "diastolic_bp_mmhg",
+    "current_smoker"
+  ],
+  "folds": 5,
+  "seed": 42,
+  "source_manifest_sha256": "3d722f4b73a9820649d932775a99051795c43bcecdb08172071c2b9017fad60e",
+  "results": {
+    "logistic": {
+      "roc_auc": 0.7555992346821923,
+      "average_precision": 0.13484546825192198,
+      "brier_score": 0.04974313555445783
+    },
+    "polynomial_logistic": {
+      "roc_auc": 0.7541580975580536,
+      "average_precision": 0.1267181204833347,
+      "brier_score": 0.049899627866185195
+    },
+    "forest": {
+      "roc_auc": 0.7655262851901139,
+      "average_precision": 0.13868611415577647,
+      "brier_score": 0.04918432841657344
+    },
+    "extra_trees": {
+      "roc_auc": 0.7604464823686797,
+      "average_precision": 0.137052018987822,
+      "brier_score": 0.04994998106688183
+    },
+    "gradient_boost": {
+      "roc_auc": 0.7381038652307759,
+      "average_precision": 0.11552401894004409,
+      "brier_score": 0.05102405157366606
+    }
+  },
+  "limitations": [
+    "Previously inspected cycles and multiple experiments; results are exploratory.",
+    "Unweighted evaluation and no survey-design confidence intervals.",
+    "No fresh external validation; not a personal health recommendation."
+  ]
+}

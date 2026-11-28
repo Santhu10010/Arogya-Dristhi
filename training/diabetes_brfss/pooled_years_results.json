@@ -1,0 +1,2096 @@
+{
+  "status": "exploratory_2023_previously_used_in_model_development",
+  "target": "self-reported clinician-diagnosed diabetes at interview",
+  "training_years": [
+    2021,
+    2022
+  ],
+  "test_year": 2023,
+  "training_rows": 853838,
+  "test_rows": 418492,
+  "test_positives": 59786,
+  "features": [
+    "age_group",
+    "recorded_sex",
+    "bmi",
+    "current_smoker",
+    "leisure_time_activity",
+    "general_health",
+    "physical_unhealthy_days",
+    "mental_unhealthy_days"
+  ],
+  "selection": "highest validation ROC-AUC from two prespecified candidates",
+  "seed": 42,
+  "threshold": 0.5,
+  "validation": {
+    "logistic": {
+      "roc_auc": 0.7968934632723621,
+      "average_precision": 0.3620867278264475,
+      "accuracy": 0.8604890846060151,
+      "precision": 0.4932073242764324,
+      "recall": 0.10545148389812671,
+      "specificity": 0.9824913443028848,
+      "brier_score": 0.10326078659329625,
+      "confusion_matrix": {
+        "tn": 144439,
+        "fp": 2574,
+        "fn": 21250,
+        "tp": 2505
+      }
+    },
+    "gradient_boost": {
+      "roc_auc": 0.8068268900794076,
+      "average_precision": 0.384779167129824,
+      "accuracy": 0.8627260376651363,
+      "precision": 0.5432679015758917,
+      "recall": 0.0827194274889497,
+      "specificity": 0.9887628985191785,
+      "brier_score": 0.10069673292910522,
+      "confusion_matrix": {
+        "tn": 145361,
+        "fp": 1652,
+        "fn": 21790,
+        "tp": 1965
+      }
+    }
+  },
+  "selected": "gradient_boost",
+  "test": {
+    "roc_auc": 0.8028407497323867,
+    "average_precision": 0.38452230595232795,
+    "accuracy": 0.859237452567791,
+    "precision": 0.5450626154793677,
+    "recall": 0.08881677984812499,
+    "specificity": 0.9876444776502206,
+    "brier_score": 0.10338271034084003,
+    "confusion_matrix": {
+      "tn": 354274,
+      "fp": 4432,
+      "fn": 54476,
+      "tp": 5310
+    }
+  },
+  "sources": {
+    "2021": {
+      "url": "https://www.cdc.gov/brfss/annual_data/2021/files/LLCP2021XPT.zip",
+      "archive_sha256": "e8a6e290cdcb6bff82d8f37dff6c3f3e435d428191eb529a716cf9f5316aa621"
+    },
+    "2022": {
+      "url": "https://www.cdc.gov/brfss/annual_data/2022/files/LLCP2022XPT.zip",
+      "archive_sha256": "b6319c949b7289f8020fc903c3c2d38fe7e0b28ad703dcd81547f5cd0c0dcfeb"
+    },
+    "2023": {
+      "url": "https://www.cdc.gov/brfss/annual_data/2023/files/LLCP2023XPT.zip",
+      "archive_sha256": "d1ab80e4806a1d07bd3e40ec78c971ad9ff920f3ea5f6049780aeaa41ff31f43"
+    }
+  },
+  "limitations": [
+    "2023 was used for the active model and is not pristine for this project",
+    "unweighted, no survey-design uncertainty",
+    "target is reported prior diagnosis, not undiagnosed disease or future risk",
+    "no personal risk or clinical recommendation"
+  ],
+  "artifact_sha256": "c5fac88deb8442e620d1f8b6f45271badb0977f1483ba711510ffffa09ae1782",
+  "train_features_sample": [
+    {
+      "age_group": 3.0,
+      "recorded_sex": 1,
+      "bmi": 38.01,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 3.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 0,
+      "bmi": 21.79,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 2.0,
+      "mental_unhealthy_days": 7.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 1,
+      "bmi": 20.8,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 1,
+      "bmi": 32.28,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": null,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 1,
+      "bmi": 21.77,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 0,
+      "bmi": 29.26,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 5.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 5.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": 27.26,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 1,
+      "bmi": 26.06,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": null,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": null,
+      "current_smoker": null,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 1,
+      "bmi": 23.63,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 0,
+      "bmi": 22.55,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 14.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 30.41,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 22.99,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": null,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": 25.4,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 4.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 0,
+      "bmi": 20.98,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 1,
+      "bmi": 25.85,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 3.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 22.14,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 27.8,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 0,
+      "bmi": 26.54,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 1,
+      "bmi": 31.19,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 18.66,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 2.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 0,
+      "bmi": 27.44,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 5.0,
+      "mental_unhealthy_days": 20.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 0,
+      "bmi": 24.8,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 1,
+      "bmi": 25.8,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 36.61,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 2.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 1,
+      "bmi": 26.5,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": null
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 6.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 0,
+      "bmi": 28.25,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 27.71,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 38.52,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 22.47,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 5.0,
+      "physical_unhealthy_days": 7.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 34.44,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 1,
+      "bmi": 24.41,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 5.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 1,
+      "bmi": 30.41,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 3.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 25.8,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 24.02,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 32.92,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 1,
+      "bmi": 37.5,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 0,
+      "bmi": 29.58,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 1,
+      "bmi": 33.45,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 22.08,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 29.41,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 5.0,
+      "physical_unhealthy_days": 8.0,
+      "mental_unhealthy_days": 27.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 25.7,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 29.53,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": 33.29,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 10.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 46.06,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 27.96,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 0,
+      "bmi": 31.24,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 3.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": null,
+      "current_smoker": null,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 26.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 25.85,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 0,
+      "bmi": 27.8,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 1,
+      "bmi": 24.11,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 1.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 21.95,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 1,
+      "bmi": 25.1,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 1,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 27.71,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 10.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": 29.18,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 26.63,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 20.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 1,
+      "bmi": 25.61,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 32.5,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 25.0,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 0,
+      "bmi": 28.34,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 1,
+      "bmi": 27.37,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 1,
+      "bmi": 27.37,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 1,
+      "bmi": 30.0,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 1,
+      "bmi": 26.82,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 1,
+      "bmi": 23.49,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 22.14,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": 56.68,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 29.26,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 24.28,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 7.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 1,
+      "bmi": 23.71,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 1,
+      "bmi": 21.2,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 1,
+      "bmi": 27.26,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 3.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 1,
+      "bmi": 22.48,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 31.07,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": 31.31,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 29.26,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 7.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": 24.53,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 0,
+      "bmi": 30.82,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 15.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 23.63,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 0,
+      "bmi": 27.37,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 5.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 27.41,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 16.0,
+      "mental_unhealthy_days": 10.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 30.68,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 31.25,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 3.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 27.41,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 1,
+      "bmi": 26.5,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 2.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 26.57,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 0,
+      "bmi": 28.29,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 7.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 33.91,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 5.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": 23.96,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 25.0,
+      "mental_unhealthy_days": 28.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 0,
+      "bmi": 42.51,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 22.66,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 0,
+      "bmi": 29.53,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 28.13,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 1.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": 23.91,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 3.0,
+      "mental_unhealthy_days": 7.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 51.65,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 0,
+      "bmi": 27.44,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 23.03,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 1,
+      "bmi": 16.95,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 6.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 0,
+      "bmi": 26.63,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 3.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 0,
+      "bmi": 21.28,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 32.28,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 30.59,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 1.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 20.48,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 10.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 1,
+      "bmi": 32.08,
+      "current_smoker": null,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 39.16,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 0,
+      "bmi": 36.58,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": 22.27,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 27.67,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": 21.63,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 31.09,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 0,
+      "bmi": 21.21,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 1,
+      "bmi": 24.39,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 1,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 29.41,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 1,
+      "bmi": 24.63,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": 21.79,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": 25.09,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 34.97,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 4.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 22.74,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 1.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 1,
+      "bmi": 26.96,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 0,
+      "bmi": 23.03,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 35.62,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 4.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 27.47,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 0,
+      "bmi": 28.49,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 33.57,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 1,
+      "bmi": 23.73,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 1,
+      "bmi": 28.25,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 3.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 1,
+      "bmi": 24.03,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 1,
+      "bmi": 32.28,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 1,
+      "bmi": null,
+      "current_smoker": null,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 10.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 52.77,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": null,
+      "mental_unhealthy_days": null
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 38.09,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 7.0,
+      "mental_unhealthy_days": 3.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 39.16,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 22.6,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": null,
+      "physical_unhealthy_days": null,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 0,
+      "bmi": 29.95,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 1,
+      "bmi": null,
+      "current_smoker": null,
+      "leisure_time_activity": 0.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 19.97,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": 32.93,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 0,
+      "bmi": 22.24,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 1,
+      "bmi": 33.91,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 0,
+      "bmi": 19.37,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 5.0,
+      "mental_unhealthy_days": 14.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 0,
+      "bmi": 20.12,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 4.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": 23.24,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 35.58,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 3.0,
+      "mental_unhealthy_days": 7.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 0,
+      "bmi": 22.2,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": 62.14,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": 21.93,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 10.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 27.05,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 1,
+      "bmi": 23.09,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 10.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 1,
+      "bmi": 23.75,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 18.89,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 27.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 0,
+      "bmi": 25.06,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 1,
+      "bmi": 26.21,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 1.0,
+      "recorded_sex": 0,
+      "bmi": 24.56,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 2.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": 23.78,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 27.1,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 31.66,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 11.0,
+      "recorded_sex": 1,
+      "bmi": 31.57,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 1,
+      "bmi": 34.44,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 5.0,
+      "mental_unhealthy_days": 10.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 1,
+      "bmi": 29.95,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 1,
+      "bmi": 29.85,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 0,
+      "bmi": 28.19,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 29.05,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 4.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 0,
+      "bmi": 43.78,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 10.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 1,
+      "bmi": 51.69,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 5.0,
+      "physical_unhealthy_days": 25.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 6.0,
+      "recorded_sex": 0,
+      "bmi": 19.14,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 5.0,
+      "mental_unhealthy_days": 3.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 1,
+      "bmi": 22.96,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 3.0,
+      "recorded_sex": 0,
+      "bmi": 25.85,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 10.0,
+      "recorded_sex": 1,
+      "bmi": 25.96,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 1,
+      "bmi": 26.26,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 1.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 1,
+      "bmi": 44.1,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 2.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 18.29,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": 22.96,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 1,
+      "bmi": 28.75,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 15.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 1,
+      "bmi": 21.02,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 3.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 35.15,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 6.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 0,
+      "bmi": 28.72,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 0,
+      "bmi": 24.13,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 4.0,
+      "recorded_sex": 0,
+      "bmi": 28.29,
+      "current_smoker": 1.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": 25.1,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 2.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 30.0,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 3.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 8.0,
+      "recorded_sex": 0,
+      "bmi": 43.84,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 4.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 1,
+      "bmi": 27.55,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 1.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 0,
+      "bmi": 30.9,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 28.0,
+      "mental_unhealthy_days": 10.0
+    },
+    {
+      "age_group": 2.0,
+      "recorded_sex": 0,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 5.0
+    },
+    {
+      "age_group": 9.0,
+      "recorded_sex": 0,
+      "bmi": 24.8,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 5.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 30.0
+    },
+    {
+      "age_group": 5.0,
+      "recorded_sex": 0,
+      "bmi": 35.73,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 2.0,
+      "physical_unhealthy_days": 1.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 7.0,
+      "recorded_sex": 1,
+      "bmi": 34.95,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": null
+    },
+    {
+      "age_group": 13.0,
+      "recorded_sex": 1,
+      "bmi": 27.32,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 1.0,
+      "general_health": 3.0,
+      "physical_unhealthy_days": 0.0,
+      "mental_unhealthy_days": 0.0
+    },
+    {
+      "age_group": 12.0,
+      "recorded_sex": 1,
+      "bmi": null,
+      "current_smoker": 0.0,
+      "leisure_time_activity": 0.0,
+      "general_health": 5.0,
+      "physical_unhealthy_days": 30.0,
+      "mental_unhealthy_days": 30.0
+    }
+  ]
+}

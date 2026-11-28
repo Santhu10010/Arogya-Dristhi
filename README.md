@@ -1,120 +1,56 @@
-# Arogya Dristhi
+# Arogya Drishti — React edition
 
-An educational health-awareness prototype with separate cardiovascular, diabetes, and lifestyle modules.
+An experimental academic demonstration with three independent, local health-model workflows: cardiovascular, diabetes, and lifestyle. It is intended for learning and evaluation only.
 
-## Project description
+Every output is an **uncalibrated experimental model score**. It is not a diagnosis, personal probability, future-risk estimate, referral recommendation, or a combined health score.
 
-Arogya Dristhi is a small, explainable health-risk assessment prototype. It has three independent modules for cardiovascular, diabetes, and lifestyle domains. Users can enter supported health values manually or review and confirm values extracted from supported diagnostic reports. The app presents model outputs with explanations of influential inputs and the model's data and evaluation limitations.
+## Architecture
 
-**Important:** This is a health-awareness learning tool for everyday people. It is not a diagnostic device, does not provide treatment advice, and must not imply that an association shown by a model is causal.
+`React + TypeScript (Vite) client -> local Python FastAPI API -> validated local scikit-learn artifacts`
 
-## Quick start
+The browser does not contain a prediction formula. FastAPI uses the Python `healthintel` registry, schemas, artifact integrity checks, prediction service, local SHAP/LIME generation, and report parser.
 
-### Prerequisites
+## Run locally
 
-- Python 3.11 or newer
-- pip (Python package installer)
+The local development setup was verified on Windows with Python 3.14 and Node.js 24.
 
-### Installation
-
-1. Clone or download this repository:
-   ```bash
-   git clone <repository-url>
-   cd healthintel-ai
-   ```
-
-2. Create and activate a virtual environment (recommended):
-   ```bash
-   python -m venv venv
-   
-   # On Windows:
-   venv\Scripts\activate
-   
-   # On macOS/Linux:
-   source venv/bin/activate
-   ```
-
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-### Running the app
-
-```bash
-streamlit run app.py
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt
+npm ci
+npm run dev
 ```
 
-The app will open in your default browser at http://127.0.0.1:8501.
+Open the Vite address printed in the terminal (normally `http://localhost:3000`). Vite forwards `/api` calls to local FastAPI on port 8000.
 
-## Project structure
+For the local demo login, use password `demo-access`. Sessions exist only in memory and health inputs are not persisted.
 
-```
-healthintel-ai/
-├── app.py                 # Streamlit entry point
-├── pages/                 # Streamlit multi-page UI
-├── config/                # Configuration and UI tokens
-├── src/healthintel/       # Core application modules
-├── model_cards/           # Model documentation
-├── artifacts/             # Model artifacts (local only)
-├── data/                  # Training datasets (local only)
-└── training/              # Offline training scripts
-```
+The manual-entry forms include **Demo Data 1**, **Demo Data 2**, and **Demo Data 3** for each module.
 
-## Key features
+Trained model artifacts are kept outside Git. Scoring and the full API tests require trusted copies of the following files at their project-relative paths:
 
-- **Separate modules:** Cardiovascular, diabetes, and lifestyle domains are independent
-- **Manual input:** Clear forms with validation, units, and allowed ranges
-- **Report upload:** Supported structured report parsing with user confirmation
-- **Explainable outputs:** SHAP-based feature explanations describing model behavior
-- **Transparent limitations:** Model documentation, dataset provenance, and evaluation results
-- **Educational focus:** Plain-language, non-diagnostic health awareness and evidence gates
+| Module | Model artifact |
+| --- | --- |
+| Cardiovascular | `artifacts/cardiovascular/v1.0.0/model_pipeline.joblib` |
+| Diabetes | `artifacts/diabetes_brfss/v0.3.0_experimental/model_pipeline.joblib` |
+| Lifestyle | `artifacts/lifestyle/v3.0.0_candidate/model_pipeline.joblib` |
 
-## Privacy and data handling
+Keep each accompanying `evaluation_report.json` next to its model for the explanation background and evaluation metadata. The app verifies model hashes against the manifests in `config/modules/`.
 
-- User-entered health values and uploaded reports remain in session memory by default
-- No persistent storage of personal health information in the MVP
-- No transmission of health data to external services in the MVP
-- Model artifacts and training data are kept locally
+## Checks
 
-## Development
-
-### Documentation priority order
-
-When documents conflict, use this priority:
-
-1. `PRD.md` - Product Requirements Document
-2. `DESIGN.md` - UI Design System  
-3. `ARCHITECTURE.md` - Technical Architecture
-4. `DATABASE.md` - Database Design (for future)
-5. `API.md` - API Contract (for future)
-6. `PLAN.md` - Implementation Roadmap
-
-### Environment variables
-
-Copy `.env.example` to `.env` and modify as needed:
-```bash
-cp .env.example .env
+```powershell
+python -m pip install pytest
+python -m pytest backend/tests -q
+npm run lint
+npm run build
 ```
 
-### Running with custom settings
+## Model scope
 
-```bash
-export HEALTHINTEL_ENV=local
-export HEALTHINTEL_LOG_LEVEL=DEBUG
-streamlit run app.py
-```
+- **Cardiovascular:** artifact-backed experimental score for its documented Cleveland cohort.
+- **Diabetes:** artifact-backed BRFSS experimental score for an all-adult U.S. survey cohort, including recorded female and male categories. Its low fixed-threshold recall makes it unsuitable for screening or individual classification.
+- **Lifestyle:** trained NHANES histogram gradient boosting with ten inputs, modeling fair or poor self-rated general health. The historical cohort evaluation had ROC-AUC 0.719 and 27.8% recall at the descriptive 0.5 cutoff.
 
-## License and acknowledgments
-
-This project uses educational datasets under their respective licenses. See each dataset's provenance documentation in the model cards.
-
-The prototype synthesizes literature findings from 15 supplied research papers but does not represent a complete systematic review.
-
-## Contact
-
-For academic review or research collaboration inquiries, please see the project documentation.
-
----
-
-**Health-awareness learning tool — not a diagnosis**
+Do not use any module to make health decisions. See the model cards and in-app limitations before entering values.

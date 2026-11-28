@@ -1,0 +1,249 @@
+{
+  "artifact_sha256": "c5fac88deb8442e620d1f8b6f45271badb0977f1483ba711510ffffa09ae1782",
+  "scikit_learn_version": "1.9.1",
+  "dataset": "CDC/NCHS NHANES 2005\u20132006, independently collected from BRFSS",
+  "source_files": {
+    "DEMO_D": {
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.XPT",
+      "codebook": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DEMO_D.htm",
+      "sha256": "bf9cc79cce501b2fbe5aa8d5b403b618548d02d4aefeb528335cdd9f4c40a3af"
+    },
+    "DIQ_D": {
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DIQ_D.XPT",
+      "codebook": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/DIQ_D.htm",
+      "sha256": "ac81ed56d09aadbe12df39c6991d9f4d9cfa04211aee4d103d38c981390b826e"
+    },
+    "BMX_D": {
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BMX_D.XPT",
+      "codebook": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/BMX_D.htm",
+      "sha256": "a52909be94cf825ba8a65477a9528603576fd5fbf3abadd72549a3f15c88566e"
+    },
+    "SMQ_D": {
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/SMQ_D.XPT",
+      "codebook": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/SMQ_D.htm",
+      "sha256": "ef82433aca1a36ba2310a624ccdbaf195e2a258a88af0f284ef2a58d36be3011"
+    },
+    "PAQ_D": {
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/PAQ_D.XPT",
+      "codebook": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/PAQ_D.htm",
+      "sha256": "a2c21b90a964aaa08a854d66526b29a1a7ad009d8a26c3cc9a8c18bf70f0c0aa"
+    },
+    "HSQ_D": {
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/HSQ_D.XPT",
+      "codebook": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2005/DataFiles/HSQ_D.htm",
+      "sha256": "9ba12781ecf2b4f1f64a8a23fedafa66097b046ee580425652afc9b321c13c72"
+    }
+  },
+  "demographics_rows": 10348,
+  "eligible_age_and_sex_rows": 4979,
+  "missing_predictors": {
+    "age_group": 0,
+    "recorded_sex": 0,
+    "bmi": 296,
+    "current_smoker": 6,
+    "leisure_time_activity": 185,
+    "general_health": 607,
+    "physical_unhealthy_days": 616,
+    "mental_unhealthy_days": 617
+  },
+  "protocol": "Adults aged 20+ with recorded sex and valid non-borderline DIQ010 (yes vs no). Fixed trained pipeline, including original missing-value handling, at the unchanged 0.5 cutoff. Complete-case sensitivity analysis; no refitting or threshold selection.",
+  "limitations": [
+    "Historical cross-survey comparison, not independent reproduction by a separate reviewer.",
+    "Measured BMI versus self-reported height/weight-derived BMI in BRFSS.",
+    "NHANES leisure activity uses moderate/vigorous bouts of at least 10 minutes; BRFSS uses a broader leisure-time activity item.",
+    "Unweighted descriptive results; NHANES sampling and interview modes differ from BRFSS.",
+    "Self-reported prior diagnosis, not undiagnosed or future disease, not clinical validation."
+  ],
+  "test": {
+    "sample_count": 4886,
+    "positive_count": 509,
+    "threshold": 0.5,
+    "accuracy": 0.8956201391731478,
+    "precision": 0.4931506849315068,
+    "recall": 0.07072691552062868,
+    "specificity": 0.9915467214987435,
+    "roc_auc": 0.8082809632239969,
+    "average_precision": 0.31040766241045914,
+    "confusion_matrix": {
+      "tn": 4340,
+      "fp": 37,
+      "fn": 473,
+      "tp": 36
+    },
+    "calibration_assessment": {
+      "brier_score": 0.08214891883255042,
+      "constant_observed_fraction_brier": 0.0933227232979053,
+      "mean_score": 0.11970237633674487,
+      "observed_fraction": 0.10417519443307409,
+      "equal_width_reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 2886,
+          "mean_score": 0.0315196172164265,
+          "observed_fraction": 0.02668052668052668
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 887,
+          "mean_score": 0.1448853933078999,
+          "observed_fraction": 0.15107102593010147
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 521,
+          "mean_score": 0.24388454833829423,
+          "observed_fraction": 0.19193857965451055
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 308,
+          "mean_score": 0.3448552426368901,
+          "observed_fraction": 0.2857142857142857
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 211,
+          "mean_score": 0.4392022579274095,
+          "observed_fraction": 0.35071090047393366
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 67,
+          "mean_score": 0.531400682835599,
+          "observed_fraction": 0.47761194029850745
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 6,
+          "mean_score": 0.6386775069232283,
+          "observed_fraction": 0.6666666666666666
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "mean_score": null,
+          "observed_fraction": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "mean_score": null,
+          "observed_fraction": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "mean_score": null,
+          "observed_fraction": null
+        }
+      ],
+      "recalibrated": false
+    }
+  },
+  "complete_case_sensitivity": {
+    "sample_count": 4082,
+    "positive_count": 395,
+    "threshold": 0.5,
+    "accuracy": 0.9020088192062714,
+    "precision": 0.4603174603174603,
+    "recall": 0.07341772151898734,
+    "specificity": 0.99077841063195,
+    "roc_auc": 0.8214795054811121,
+    "average_precision": 0.30762110105865115,
+    "confusion_matrix": {
+      "tn": 3653,
+      "fp": 34,
+      "fn": 366,
+      "tp": 29
+    },
+    "calibration_assessment": {
+      "brier_score": 0.07698794393432805,
+      "constant_observed_fraction_brier": 0.08740257595336753,
+      "mean_score": 0.12252782402102659,
+      "observed_fraction": 0.09676629103380696,
+      "equal_width_reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "count": 2406,
+          "mean_score": 0.03175804642862914,
+          "observed_fraction": 0.0199501246882793
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 693,
+          "mean_score": 0.1452305429037895,
+          "observed_fraction": 0.1370851370851371
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 457,
+          "mean_score": 0.2445062587472663,
+          "observed_fraction": 0.175054704595186
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 276,
+          "mean_score": 0.3444195484742453,
+          "observed_fraction": 0.286231884057971
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 187,
+          "mean_score": 0.4397133526014097,
+          "observed_fraction": 0.3422459893048128
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 59,
+          "mean_score": 0.5337863036102365,
+          "observed_fraction": 0.4406779661016949
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 4,
+          "mean_score": 0.6462518095906888,
+          "observed_fraction": 0.75
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "mean_score": null,
+          "observed_fraction": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "mean_score": null,
+          "observed_fraction": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1.0,
+          "count": 0,
+          "mean_score": null,
+          "observed_fraction": null
+        }
+      ],
+      "recalibrated": false
+    }
+  }
+}

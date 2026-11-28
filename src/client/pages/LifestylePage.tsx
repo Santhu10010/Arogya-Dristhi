@@ -23,9 +23,9 @@ export function LifestylePage({
       module={module}
       icon={<Footprints size={28} aria-hidden="true" style={{ color: 'var(--ad-primary)' }} />}
       categoryLabels={LIFESTYLE_CATEGORY_LABELS}
-      nonDiagnosticTitle="This check describes survey health patterns — not causes"
-      nonDiagnosticMessage="It estimates patterns associated with fair or poor self-rated general health in CDC NHANES adults using sleep, activity, sedentary time, work hours, smoking, alcohol, and BMI. Factors are non-causal associations and are not medical advice."
-      snapshotSubtitle={`Measured once on untouched CDC NHANES 2021–2023 adults (n=${module.evaluations[0]?.sample_count ?? 8150}). Calibration was fitted on NHANES 2017–March 2020 (Brier 0.1358).`}
+      nonDiagnosticTitle="Experimental self-rated health demonstration"
+      nonDiagnosticMessage="This trained NHANES model explores patterns associated with a fair or poor self-rating of general health. The score is for academic demonstration only. Use a healthcare professional for medical decisions."
+      snapshotSubtitle={`Exploratory, unweighted NHANES 2017–March 2020 evaluation (n=${module.evaluations[0]?.sample_count?.toLocaleString() ?? 'unavailable'}). The model detected 27.8% of fair or poor responses at the study cutoff.`}
       onNavigate={onNavigate}
       onOpenAbout={onOpenAbout}
     />

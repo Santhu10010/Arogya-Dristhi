@@ -122,7 +122,7 @@ export function HomePage({
 
           <Alert
             title="Important: this is not medical advice"
-            message="These checks do not diagnose, rule out, or confirm a health condition. Calibrated probabilities and uncalibrated scores reflect study-cohort patterns—speak with a qualified clinician if you need medical care."
+            message="These experimental academic-demo scores do not diagnose, rule out, or confirm a health condition. They are not personal probabilities, future-risk estimates, or medical recommendations."
             variant="warning"
           />
         </div>
@@ -309,7 +309,7 @@ export function HomePage({
                       >
                         <span style={{ color: 'var(--ad-muted)' }}>Output Contract</span>
                         <span className="font-medium text-right">
-                          {mod.model.probability_calibrated ? 'Platt-Calibrated Prob.' : 'Uncalibrated Score'}
+                          Experimental demo score
                         </span>
                       </div>
                       <div className="flex justify-between gap-3">
@@ -364,7 +364,7 @@ export function HomePage({
             </div>
             <div className="ad-panel-container px-3.5 py-2 flex items-center gap-2 text-[13px]">
               <BarChart3 size={16} aria-hidden="true" style={{ color: 'var(--ad-primary)' }} />
-              <span className="font-medium">Calibrated vs. score labeled</span>
+              <span className="font-medium">Experimental score status is labelled</span>
             </div>
           </div>
         </div>

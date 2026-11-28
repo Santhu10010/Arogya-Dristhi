@@ -1,0 +1,24 @@
+{
+  "status": "exploratory_previously_inspected_cycle",
+  "source_url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_MCQ.XPT",
+  "source_sha256": "1de8e4e184ed375fddc053dbb5b82db13ee55e4d4d0ae12da9e407537230125c",
+  "records": 3202,
+  "positive_cases": 196,
+  "family_history_missing": 192,
+  "results": {
+    "base": {
+      "roc_auc": 0.7344460738387171,
+      "average_precision": 0.1341600193273017
+    },
+    "plus_family_history": {
+      "roc_auc": 0.745515771178731,
+      "average_precision": 0.1391323549795636
+    }
+  },
+  "limitations": [
+    "unweighted",
+    "no untouched validation",
+    "family-history question absent from 2021\u20132023",
+    "missing family history is imputed and may affect generalizability"
+  ]
+}

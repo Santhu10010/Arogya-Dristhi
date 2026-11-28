@@ -1,0 +1,52 @@
+{
+  "status": "exploratory_unweighted_not_clinical",
+  "target": "self-reported diagnosed diabetes, DIABETE4 1 versus 3",
+  "train_year": 2021,
+  "test_year": 2022,
+  "training_rows": 423958,
+  "test_rows": 429880,
+  "training_positive": 57616,
+  "test_positive": 61158,
+  "features": [
+    "age_group",
+    "recorded_sex",
+    "bmi",
+    "current_smoker",
+    "leisure_time_activity",
+    "general_health",
+    "physical_unhealthy_days",
+    "mental_unhealthy_days"
+  ],
+  "threshold": 0.5,
+  "metrics": {
+    "roc_auc": 0.796346249339374,
+    "average_precision": 0.36675008079797794,
+    "accuracy": 0.857809156043547,
+    "precision": 0.5012974758197688,
+    "recall": 0.1042382026881193,
+    "specificity": 0.9828000499020942,
+    "brier_score": 0.1050770134852248,
+    "confusion_matrix": {
+      "tn": 362380,
+      "fp": 6342,
+      "fn": 54783,
+      "tp": 6375
+    }
+  },
+  "sources": [
+    {
+      "url": "https://www.cdc.gov/brfss/annual_data/2021/files/LLCP2021XPT.zip",
+      "archive_sha256": "e8a6e290cdcb6bff82d8f37dff6c3f3e435d428191eb529a716cf9f5316aa621"
+    },
+    {
+      "url": "https://www.cdc.gov/brfss/annual_data/2022/files/LLCP2022XPT.zip",
+      "archive_sha256": "b6319c949b7289f8020fc903c3c2d38fe7e0b28ad703dcd81547f5cd0c0dcfeb"
+    }
+  ],
+  "limitations": [
+    "unweighted exploratory sample metrics, no survey design confidence intervals",
+    "independent reproduction of original model preparation unavailable",
+    "outcome is self-reported prior diagnosis, not future or undiagnosed diabetes",
+    "not personal risk, clinical screening or referral advice"
+  ]
+}

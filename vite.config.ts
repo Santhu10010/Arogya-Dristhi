@@ -9,5 +9,8 @@ export default defineConfig({
     port: 3000,
     allowedHosts: true,
     hmr: false,
+    proxy: {
+      '/api': 'http://127.0.0.1:8000',
+    },
   },
 });

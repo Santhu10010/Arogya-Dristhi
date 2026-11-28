@@ -2,7 +2,9 @@
 
 **Status:** Proposed MVP architecture, derived from [PRD.md](PRD.md) and [DESIGN.md](DESIGN.md).  
 **Scope:** Architecture only; this document does not add application code.  
-**Deployment assumption:** Local Streamlit prototype. No hosted service or persistent user database is required for the MVP.
+**Deployment assumption:** Local React + FastAPI prototype. No hosted service or persistent user database is required for the MVP.
+
+> **Implemented demonstration boundary (2026-11-22):** The Vite/React client calls a local FastAPI application. FastAPI is the sole request-serving backend and delegates prediction, artifact validation, SHAP/LIME generation, and report parsing to the Python `healthintel` modules. The retired TypeScript server must not be restored. All three modules are exposed only as independent, uncalibrated experimental academic-demo scores; no combined score is permitted.
 
 ## 1. Architecture goals and constraints
 
@@ -17,13 +19,13 @@
 
 | Layer | Recommendation | Reason |
 |---|---|---|
-| Frontend | Streamlit, with the approved local theme and reusable page/component helpers | It is the PRD's practical choice for a small Python-first research prototype and lets the UI call local model services directly. |
-| Backend / application layer | Python modules in the same Streamlit process; scikit-learn Pipelines for preprocessing and prediction | A separate server would add deployment and data-transfer complexity without an MVP need; Pipelines keep fitted transformations attached to each model. |
+| Frontend | React + TypeScript with Vite, using the approved design tokens and reusable components | Keeps the supplied interface while ensuring browser code never implements model logic. |
+| Backend / application layer | Python FastAPI plus `healthintel` Python modules; scikit-learn Pipelines for preprocessing and prediction | Keeps preprocessing and prediction in trusted Python artifacts and provides a small local HTTP boundary. |
 | Model and explanations | scikit-learn; SHAP where compatible with the selected tabular model | These are established Python tools that support reproducible tabular workflows and the PRD's primary explanation method. |
 | Report parsing | Local Python parser for explicitly supported, structured report formats; choose a parser only after the supported template is defined | The PRD excludes arbitrary report OCR and requires user review/confirmation before use. |
 | Database | None in MVP; use versioned JSON/YAML model manifests and model-card Markdown, plus versioned model artifacts | No user account, history, or persistent input feature is required; avoiding a database reduces retention and privacy risk. |
 | Training data | Local, access-controlled files outside version control; dataset source/version/license recorded in manifests | Prevents accidental publication of restricted or sensitive data and supports provenance tracking. |
-| Hosting | Run locally with Streamlit using a documented Python environment | Matches the PRD assumption, avoids transmitting health inputs, and is the simplest academic demonstration path. |
+| Hosting | Run locally with Vite and FastAPI using a documented Python/Node environment | Keeps health inputs local and is the simplest repeatable academic demonstration path. |
 | Optional packaging | A pinned requirements file; add a small Docker image only if a repeatable deployment environment is later needed | Keeps local setup reproducible without requiring containers for the first release. |
 | Third-party services | None at runtime | Prediction, explanation, and supported file parsing can run locally; health inputs should not be sent to outside services in the MVP. |
 

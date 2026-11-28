@@ -2,14 +2,14 @@
 
 **Status:** Updated from the review of the 15 supplied research papers  
 **Product type:** Educational health-awareness prototype for individual learning, with optional technical documentation for evaluator review  
-**Proposed MVP platform:** Python with Streamlit  
+**Approved demonstration platform:** React + TypeScript frontend with a local Python FastAPI backend
 **Evidence note:** The literature recommendations below synthesize the supplied 15-paper set. They are not a systematic review of all published work. Paper-level metadata and findings are recorded in the revised presentation and synopsis.
 
 ## 1. Product summary
 
-Arogya Dristhi is a small, explainable health-risk assessment prototype with separate cardiovascular, diabetes, and lifestyle modules. Users enter health information in forms or upload a supported diagnostic report, review any extracted values, and then request an estimate from a trained model. The app presents the values used, model output, an explanation of influential inputs, and the model's data and evaluation limitations.
+Arogya Dristhi is a small, explainable experimental academic-demo prototype with separate cardiovascular, diabetes, and lifestyle modules. Users enter health information in forms or upload a supported diagnostic report, review any extracted values, and then request an artifact-backed experimental model score. The app presents the values used, model output, an explanation of influential inputs, and the model's data and evaluation limitations.
 
-The product is for individual health-awareness learning. It is not a diagnostic device, does not provide treatment advice, and must not imply that an association shown by a model is causal. The three modules are separate: each has its own target, supported inputs, dataset, preprocessing, model, evaluation, and limitations. The MVP does not combine their outputs into one overall health score. Technical evaluation details are available separately so they do not overwhelm the main user journey.
+The product is for individual health-awareness learning. It is not a diagnostic device, does not provide treatment advice, and must not imply that an association shown by a model is causal. Its outputs are not calibrated personal probabilities, future-risk estimates, or referral/triage advice. The three modules are separate: each has its own target, supported inputs, dataset, preprocessing, model, evaluation, and limitations. The MVP does not combine their outputs into one overall health score. Technical evaluation details are available separately so they do not overwhelm the main user journey.
 
 ## 2. Problem and rationale
 

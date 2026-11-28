@@ -6,17 +6,17 @@ Arogya Dristhi is an educational and academic research prototype for health-risk
 It has separate cardiovascular, diabetes, and lifestyle modules; it must not combine them into one score.
 Users enter supported values manually or review and confirm values extracted from supported reports.
 Outputs explain model behavior and limitations; they are not diagnoses, treatment advice, or causal claims.
-The MVP is a local Streamlit app; lifestyle prediction stays gated until its target and evidence are validated.
+This extracted demonstration uses a React client and a local Python/FastAPI service. Every displayed result is an **experimental academic-demo model score**, never a diagnosis, personal probability, future-risk estimate, treatment recommendation, or combined health score. The three modules remain independent.
 
 ## Source of truth
 
 When documents conflict, use this priority order:
 
-1. outputs/PRD.md
-2. outputs/DESIGN.md
-3. outputs/ARCHITECTURE.md
-4. outputs/DATABASE.md
-5. outputs/API.md
+1. PRD.md
+2. DESIGN.md
+3. ARCHITECTURE.md
+4. DATABASE.md
+5. API.md
 
 If a request conflicts with any source-of-truth file, stop and ask the user before proceeding.
 Do not silently resolve conflicts by choosing a lower-priority document.

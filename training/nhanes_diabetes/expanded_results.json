@@ -1,0 +1,62 @@
+{
+  "status": "exploratory_unweighted_development_only",
+  "n": 1774,
+  "positive_cases": 83,
+  "outer_folds": 4,
+  "inner_folds": 3,
+  "seed": 42,
+  "sedentary_missing": 13,
+  "results": {
+    "base_median_logistic": {
+      "roc_auc": 0.6808333273959232,
+      "average_precision": 0.11614500881174723,
+      "brier_score": 0.08102289848420134
+    },
+    "base_median_forest": {
+      "roc_auc": 0.6828710465754206,
+      "average_precision": 0.08419523454467873,
+      "brier_score": 0.07519037108892362
+    },
+    "base_knn_logistic": {
+      "roc_auc": 0.6923970274949591,
+      "average_precision": 0.11349915040481032,
+      "brier_score": 0.08089043685843944
+    },
+    "base_knn_forest": {
+      "roc_auc": 0.7739342942437996,
+      "average_precision": 0.12753079763286154,
+      "brier_score": 0.042947976777162625
+    },
+    "with_sedentary_median_logistic": {
+      "roc_auc": 0.7683198791618278,
+      "average_precision": 0.12277191878268613,
+      "brier_score": 0.043466829714525354
+    },
+    "with_sedentary_median_forest": {
+      "roc_auc": 0.6615889934664738,
+      "average_precision": 0.10955368681256808,
+      "brier_score": 0.10476672916335784
+    },
+    "with_sedentary_knn_logistic": {
+      "roc_auc": 0.7734141771105713,
+      "average_precision": 0.12576040964076848,
+      "brier_score": 0.04335265701860447
+    },
+    "with_sedentary_knn_forest": {
+      "roc_auc": 0.6774561284760569,
+      "average_precision": 0.08775643033859518,
+      "brier_score": 0.07488912890620124
+    },
+    "base_median_balanced_logistic_sigmoid": {
+      "roc_auc": 0.787606962444693,
+      "average_precision": 0.13451985926169774,
+      "brier_score": 0.04282943433669296
+    }
+  },
+  "limitations": [
+    "multiple comparisons and model selection can produce optimistic results",
+    "previously examined data; no fresh external validation",
+    "unweighted, non-survey-adjusted results",
+    "balanced model scores may be uncalibrated"
+  ]
+}

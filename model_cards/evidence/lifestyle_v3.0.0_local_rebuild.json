@@ -1,0 +1,51 @@
+{
+  "status": "rebuild_matched_registered_metrics",
+  "counts_as_independent_review": false,
+  "source_mode": "local_cache_with_source_checksum_comparison",
+  "versions": {
+    "python": "3.14.7",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "joblib": "1.6.0"
+  },
+  "registered_artifact_sha256": "f80ba1b94b56a4fb08a3aeb4fab228a9f672d9d3c6c5b889cce9b951bb6c8a0e",
+  "rebuilt_artifact_sha256": "f80ba1b94b56a4fb08a3aeb4fab228a9f672d9d3c6c5b889cce9b951bb6c8a0e",
+  "split_sha256": "3224feb01bfebc4c7a54ba896f85dd25fcc71e65b0a696d59cb4de8a1ed4e2c5",
+  "selected": "gradient_boosting",
+  "metrics": {
+    "internal_test": {
+      "n": 951,
+      "roc_auc": 0.7663126928320299,
+      "average_precision": 0.4509258405431601,
+      "accuracy": 0.8170347003154574,
+      "precision": 0.5492957746478874,
+      "recall": 0.2154696132596685,
+      "specificity": 0.9584415584415584,
+      "f1": 0.30952380952380953,
+      "brier_score": 0.1302394661706216
+    },
+    "historical_evaluation": {
+      "n": 8956,
+      "roc_auc": 0.7194731074415193,
+      "average_precision": 0.4395056472965059,
+      "accuracy": 0.7597141581062975,
+      "precision": 0.5174171622769753,
+      "recall": 0.2777017783857729,
+      "specificity": 0.9160136034304303,
+      "f1": 0.3614243323442137,
+      "brier_score": 0.16685544145498027
+    },
+    "historical_complete_case": {
+      "n": 8035,
+      "roc_auc": 0.7190113648616593,
+      "average_precision": 0.4256737905066323,
+      "accuracy": 0.7665214685749845,
+      "precision": 0.5046343975283213,
+      "recall": 0.259946949602122,
+      "specificity": 0.9217886178861788,
+      "f1": 0.3431372549019608,
+      "brier_score": 0.16297226612057714
+    }
+  }
+}

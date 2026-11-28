@@ -59,6 +59,16 @@
   - **Female ($n=20$):** Accuracy 0.9500, Precision 1.0000, Recall 0.8571, ROC-AUC 1.0000.
   - **Male ($n=41$):** Accuracy 0.8293, Precision 0.7692, Recall 0.9524, ROC-AUC 0.9357.
 
+**Calibration assessment of the frozen model:** The original stratified
+split was reproduced against the public [UCI Cleveland data](https://archive.ics.uci.edu/dataset/45/heart+disease).
+On the 61-person holdout, Brier score was **0.0924** versus **0.2483** for a
+constant equal to the cohort's observed case fraction. Mean score was
+0.5262 and the observed fraction was 0.4590. Ten reliability bins are
+recorded in `model_cards/evidence/cardiovascular_v1.0.0_calibration.json`
+(`python -m training.evaluate_frozen_models`). Several bins contain
+very few records. No recalibration was fitted and neither independent
+calibration nor clinical validity is established.
+
 ## 5. Limitations
 - Single-center cohort (Cleveland Clinic) limits generalizability to broader populations.
 - Observational dataset; associations are not causal.

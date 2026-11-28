@@ -16,6 +16,10 @@ ENV/
 *.swo
 *~
 
+# React tooling
+node_modules/
+.aistudio/
+
 # Python
 __pycache__/
 *.py[cod]

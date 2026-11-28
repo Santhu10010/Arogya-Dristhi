@@ -1,0 +1,99 @@
+{
+  "status": "exploratory_previously_inspected_cycles",
+  "limitations": [
+    "unweighted",
+    "both cycles previously inspected; no confirmatory validation",
+    "multiple comparisons and cross-cycle questionnaire changes",
+    "calibration is evaluated but not independently reproduced"
+  ],
+  "results": [
+    {
+      "training_cycle": "2021_2023",
+      "test_cycle": "2017_2020",
+      "sedentary_included": false,
+      "balanced": false,
+      "n": 3202,
+      "positive_cases": 196,
+      "roc_auc": 0.7417146998519968,
+      "average_precision": 0.1357095637120997,
+      "brier_score": 0.056016983548726494
+    },
+    {
+      "training_cycle": "2021_2023",
+      "test_cycle": "2017_2020",
+      "sedentary_included": false,
+      "balanced": true,
+      "n": 3202,
+      "positive_cases": 196,
+      "roc_auc": 0.7435477684087607,
+      "average_precision": 0.1381426850743779,
+      "brier_score": 0.05597409165964222
+    },
+    {
+      "training_cycle": "2021_2023",
+      "test_cycle": "2017_2020",
+      "sedentary_included": true,
+      "balanced": false,
+      "n": 3202,
+      "positive_cases": 196,
+      "roc_auc": 0.7396703192254945,
+      "average_precision": 0.13599624072313193,
+      "brier_score": 0.05599380596427635
+    },
+    {
+      "training_cycle": "2021_2023",
+      "test_cycle": "2017_2020",
+      "sedentary_included": true,
+      "balanced": true,
+      "n": 3202,
+      "positive_cases": 196,
+      "roc_auc": 0.7443751951878557,
+      "average_precision": 0.13769162006248853,
+      "brier_score": 0.05594495746345406
+    },
+    {
+      "training_cycle": "2017_2020",
+      "test_cycle": "2021_2023",
+      "sedentary_included": false,
+      "balanced": false,
+      "n": 2535,
+      "positive_cases": 118,
+      "roc_auc": 0.7793980491294012,
+      "average_precision": 0.1317489247538544,
+      "brier_score": 0.04285090889138938
+    },
+    {
+      "training_cycle": "2017_2020",
+      "test_cycle": "2021_2023",
+      "sedentary_included": false,
+      "balanced": true,
+      "n": 2535,
+      "positive_cases": 118,
+      "roc_auc": 0.7781322973569981,
+      "average_precision": 0.13025771262607724,
+      "brier_score": 0.042901869718125075
+    },
+    {
+      "training_cycle": "2017_2020",
+      "test_cycle": "2021_2023",
+      "sedentary_included": true,
+      "balanced": false,
+      "n": 2535,
+      "positive_cases": 118,
+      "roc_auc": 0.7777992047853131,
+      "average_precision": 0.1285319765631284,
+      "brier_score": 0.0429037567960408
+    },
+    {
+      "training_cycle": "2017_2020",
+      "test_cycle": "2021_2023",
+      "sedentary_included": true,
+      "balanced": true,
+      "n": 2535,
+      "positive_cases": 118,
+      "roc_auc": 0.7752606887653135,
+      "average_precision": 0.12628563845296287,
+      "brier_score": 0.04297438042626745
+    }
+  ]
+}

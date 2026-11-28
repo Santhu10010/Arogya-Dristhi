@@ -173,7 +173,7 @@ model:
   threshold_value: 0.5
   output_kind: score
   probability_calibrated: false
-  calibration_summary: "Uncalibrated model score; probability calibration not evaluated."
+  calibration_summary: "On the reproduced Cleveland holdout (n=61), Brier score was 0.0924 versus 0.2483 for a constant cohort-rate baseline. Reliability bins were sparse; no calibration was fitted or independently validated."
   artifact_uri: "cardiovascular/v1.0.0/model_pipeline.joblib"
   artifact_sha256: "6c960aa4240570eb726dd38928af50cdb27800a2c7d0af72c63e7ffac228ec74"
   trained_at: "2026-11-10"
@@ -200,6 +200,8 @@ evaluations:
         metric_value: 0.8667
       - metric_key: "roc_auc"
         metric_value: 0.9545
+      - metric_key: "brier_score"
+        metric_value: 0.09244128942827631
 
 # Release information
 release:
@@ -213,7 +215,7 @@ release:
     split_protocol_documented: true
     model_trained_and_evaluated: true
     metrics_reported: true
-    calibration_assessed: false
+    calibration_assessed: true
     limitations_documented: true
     privacy_review_completed: true
 

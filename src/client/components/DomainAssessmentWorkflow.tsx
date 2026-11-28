@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { extractReport, runPredictionRequest } from '../api';
 import { Alert, Badge, Card, HorizontalSignedChart } from './UiPrimitives';
+import demoInputs from '../../../config/demo_inputs.json';
 import type { DomainKey, FeatureDefinition, ModuleDetails, PredictionResult } from '../../shared/types';
 import type { RouteKey } from './Shell';
 
@@ -41,36 +42,24 @@ function formatInputHelp(feature: FeatureDefinition): string {
 
 function getPredictionOutputDisplay(
   output: PredictionResult['output'],
-  module: ModuleDetails,
+  _module: ModuleDetails,
 ): {
   label: string;
   displayValue: string;
   note: string;
 } {
   const val = Number(output.value);
-  const threshold = module.model.threshold_value;
-  if (output.calibrated) {
-    return {
-      label: 'Calibrated cohort probability (not a diagnosis)',
-      displayValue: `${(val * 100).toFixed(1)}%`,
-      note:
-        `Platt-calibrated against ${module.dataset.dataset_name}.` +
-        (threshold !== null
-          ? ` Validation-selected operating threshold: ${(threshold * 100).toFixed(0)}% (model cutoff, not clinical advice).`
-          : ''),
-    };
-  }
   if (val >= 0 && val <= 1) {
     return {
-      label: 'Scaled model score (not probability)',
+      label: 'Experimental academic-demo model score',
       displayValue: `${(val * 100).toFixed(1)}%`,
-      note: "Scaled from the model's 0–1 output for display. This percentage is uncalibrated and is not a probability.",
+      note: 'Scaled from the model output for demonstration. This is not a probability, diagnosis, future-risk estimate, or medical recommendation.',
     };
   }
   return {
-    label: 'Uncalibrated model score',
+    label: 'Experimental academic-demo model score',
     displayValue: val.toFixed(4),
-    note: 'This uncalibrated model score is not a personal probability or diagnosis.',
+    note: 'This is not a probability, diagnosis, future-risk estimate, or medical recommendation.',
   };
 }
 
@@ -172,6 +161,7 @@ export function DomainAssessmentWorkflow({
   const [reportErrors, setReportErrors] = useState<string[]>([]);
   const [candidateStrings, setCandidateStrings] = useState<Record<string, string> | null>(null);
   const [reportConfirmedChecked, setReportConfirmedChecked] = useState(false);
+  const [demoAcknowledged, setDemoAcknowledged] = useState(false);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
 
   // Prediction state
@@ -201,6 +191,14 @@ export function DomainAssessmentWorkflow({
       setPredictError(null);
       setStep('review');
     }
+  };
+
+  const loadDemoInputs = (preset: Record<string, number>) => {
+    setFormStrings(Object.fromEntries(Object.entries(preset).map(([key, value]) => [key, String(value)])));
+    setFieldErrors({});
+    setConfirmedInputs({});
+    setDemoAcknowledged(false);
+    setPredictError(null);
   };
 
   const processUploadedFile = async (file: File) => {
@@ -273,6 +271,10 @@ export function DomainAssessmentWorkflow({
   };
 
   const handleRunPrediction = async () => {
+    if (!demoAcknowledged) {
+      setPredictError('Acknowledge the experimental academic-demo notice before viewing a model score.');
+      return;
+    }
     setPredicting(true);
     setPredictError(null);
     try {
@@ -294,6 +296,7 @@ export function DomainAssessmentWorkflow({
     setReportFileName(null);
     setReportErrors([]);
     setReportConfirmedChecked(false);
+    setDemoAcknowledged(false);
     setPredictError(null);
     setResult(null);
     setShowUsedValues(false);
@@ -356,9 +359,7 @@ export function DomainAssessmentWorkflow({
             <Badge
               text={
                 module.is_available
-                  ? module.model.probability_calibrated
-                    ? 'Active · Calibrated Probability'
-                    : 'Active · Uncalibrated Score'
+                  ? 'Experimental academic demo'
                   : 'Check Unavailable'
               }
               variant={module.is_available ? 'success' : 'warning'}
@@ -718,6 +719,25 @@ export function DomainAssessmentWorkflow({
                     </span>
                   </div>
 
+                  <fieldset className="min-w-0 p-0 mb-5 border-0">
+                    <legend className="text-[14px] font-semibold mb-1">Load fictional demo data</legend>
+                    <p className="text-[13px] mt-0 mb-2" style={{ color: 'var(--ad-muted)' }}>
+                      A preset replaces the values in this form. You can edit them before reviewing.
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {demoInputs[module.domain_key].map((preset, index) => (
+                        <button
+                          key={index}
+                          type="button"
+                          className="ad-btn ad-btn-secondary"
+                          onClick={() => loadDemoInputs(preset)}
+                        >
+                          Demo Data {index + 1}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+
                   {Object.keys(fieldErrors).length > 0 && (
                     <div className="mb-4">
                       <Alert
@@ -917,10 +937,19 @@ export function DomainAssessmentWorkflow({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
+                <label className="flex items-start gap-2.5 cursor-pointer text-[13px] max-w-[52ch]">
+                  <input
+                    type="checkbox"
+                    checked={demoAcknowledged}
+                    onChange={(event) => setDemoAcknowledged(event.target.checked)}
+                    className="mt-0.5 w-4 h-4"
+                  />
+                  <span>I understand this is an experimental academic-demo score, not a diagnosis, probability, future-risk estimate, or medical recommendation.</span>
+                </label>
                 <button
                   type="button"
                   onClick={() => setStep('form')}
-                  disabled={predicting}
+                  disabled={predicting || !demoAcknowledged}
                   className="ad-btn ad-btn-secondary"
                 >
                   <Edit3 size={16} aria-hidden="true" />
@@ -948,14 +977,14 @@ export function DomainAssessmentWorkflow({
                   Your model estimate and factor explanation
                 </h2>
                 <span className="text-[13px] font-mono-code" style={{ color: 'var(--ad-muted)' }}>
-                  Model v{result.model_version} · {result.output.calibrated ? 'Platt Calibrated' : 'Uncalibrated Score'}
+                  Model v{result.model_version} · Experimental academic demo
                 </span>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 {/* 5 Cols: Primary Estimate Card + Score Spectrum Bar + Values Used */}
                 <div className="lg:col-span-5 space-y-4">
-                  <Card status={result.output.calibrated ? 'success' : 'warning'}>
+                  <Card status="warning">
                     {(() => {
                       const out = getPredictionOutputDisplay(result.output, module);
                       const numVal = Number(result.output.value);
@@ -1267,6 +1296,14 @@ function EvaluationSnapshotCard({
           {subtitle}
         </p>
 
+        {module.evaluations[0]?.metrics_status === 'source_reported_not_independently_reproduced' && (
+          <Alert
+            title="Legacy source-reported metrics"
+            message="These figures were copied from the supplied AI Studio configuration and have not been independently reproduced by this Python project."
+            variant="warning"
+          />
+        )}
+
         <div className="grid grid-cols-2 gap-2.5 mb-4">
           {[
             { label: 'ROC-AUC', key: 'roc_auc' },
@@ -1299,7 +1336,7 @@ function EvaluationSnapshotCard({
           <div className="flex justify-between gap-2">
             <span style={{ color: 'var(--ad-muted)' }}>Calibration</span>
             <span className="font-medium">
-              {module.model.probability_calibrated ? 'Platt Sigmoid' : 'Uncalibrated'}
+              Experimental score
             </span>
           </div>
         </div>
@@ -1312,9 +1349,7 @@ function EvaluationSnapshotCard({
             style={{ color: 'var(--ad-warning)' }}
           />
           <span>
-            {module.model.probability_calibrated
-              ? `Output is a Platt-calibrated cohort estimate (${module.model.algorithm_name} v${module.model_version}), not a personal diagnosis.`
-              : `Output is an uncalibrated model score (${module.model.algorithm_name} v${module.model_version}), not a probability.`}
+            {`Experimental academic-demo score (${module.model.algorithm_name} v${module.model_version}); not a probability, diagnosis, future-risk estimate, or medical recommendation.`}
           </span>
         </p>
 
