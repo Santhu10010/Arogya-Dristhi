@@ -1,7 +1,7 @@
 # Arogya Dristhi — Database Design
 
 **Status:** Proposed PostgreSQL schema for a future model/evidence catalog.  
-**MVP decision:** The PRD and architecture specify no database for the MVP. User-entered health values, uploaded reports, predictions, and explanations remain in local session memory and are not persisted. This schema is for a later release only if persistent model metadata/evaluation storage is justified. It does not add patient accounts, assessment history, or report storage.
+**MVP decision:** The PRD and architecture specify no database for the MVP. User-entered health values, predictions, and explanations remain in local session memory and are not persisted. This schema is for a later release only if persistent model metadata/evaluation storage is justified. It does not add patient accounts, assessment history, or report storage.
 
 ## 1. Database choice and boundaries
 

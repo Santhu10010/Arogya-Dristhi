@@ -13,7 +13,7 @@
 | 2. Domain and model information | Three domain routes, gated lifestyle page, evaluator model-information pages | Phase 1 |
 | 3. Cardiovascular slice | Cardio input → validation → approved model → explanation → result, or safe unavailable state | Phase 2; cardio evidence gate |
 | 4. Diabetes slice | Diabetes input → validation → approved model → explanation → result, or safe unavailable state | Phase 2; diabetes evidence gate |
-| 5. Report upload slice | Supported report → candidate values → user review/confirmation → edits | Phases 3–4; supported template decision |
+| 5. Report upload (retired) | Historical phase; current workflow uses manual entry and demo presets | — |
 | 6. Lifestyle evidence gate | Honest in-progress page; enable prediction only after evidence passes | Phase 2; lifestyle target/data/evaluation |
 | 7. Privacy, accessibility, polish | Consistent keyboard, contrast, error, session-clearing, and local privacy behavior | Phases 1–6 |
 | 8. Local release | Reproducible install/run, model cards, release review, demo readiness | Phases 1–7 |
@@ -206,7 +206,9 @@ The optional HTTP API/database track is deferred to Section 11 and is not a prer
 - Population limitations are visible.
 - The app remains runnable when data/model evidence is unavailable.
 
-## 7. Phase 5 — Supported report upload vertical slice
+## 7. Phase 5 — Report upload (retired)
+
+Historical implementation notes below. The current app accepts no report uploads.
 
 - [x] **R1 — Select a supported structured report format (60 min)**  
   **Build:** Choose one bounded format and fields unambiguously mapped to an active module; define allowed file type and size.  
@@ -331,7 +333,7 @@ The optional HTTP API/database track is deferred to Section 11 and is not a prer
   **Depends on:** F2, R5, P3.
 
 - [x] **S4 — Run academic demo walkthrough (60 min)**  
-  **Build:** Document home, domain statuses, manual input, supported report review, results, model information, limitations.  
+  **Build:** Document home, domain statuses, manual input, fictional demo presets, results, model information, limitations.
   **Files:** README.md, model_cards/*.md.  
   **Verify:** A second person can follow it and distinguish model results from literature findings and gated modules.  
   **Depends on:** S1–S3.
@@ -366,7 +368,7 @@ Not part of MVP under ARCHITECTURE.md and API.md. Start only after a deployment/
   **Depends on:** O1; before network exposure.
 
 - [ ] **O4 — Add only approved mapped API routes (90 min per resource group)**  
-  **Build:** Implement versioned routes from API.md; prediction/report extraction stay transient unless persistence/privacy are separately approved.  
+  **Build:** Implement versioned routes from API.md; prediction stays transient unless persistence/privacy are separately approved.
   **Files:** src/healthintel/api/, API.md, src/healthintel/services/.  
   **Verify:** Every route maps to a PRD feature and DATABASE.md table; routes without both remain excluded.  
   **Depends on:** O2, O3.
@@ -397,7 +399,7 @@ Not part of MVP under ARCHITECTURE.md and API.md. Start only after a deployment/
 - [x] Cardiovascular and diabetes have independent target/data/schema/model/evaluation evidence before predictions are enabled.
 - [x] Lifestyle shows no prediction until its distinct evidence gate passes.
 - [x] Manual inputs are checked against each versioned feature contract.
-- [x] Supported report extraction is local and requires explicit confirmation.
+- [x] Inputs are reviewed before prediction. Report upload has been retired.
 - [x] Results show values used, correct score/probability terminology, explanation scope, model version, limitations, and non-diagnostic notice.
 - [x] No combined score, persistent assessment/report storage, HTTP API, or external runtime service is introduced in MVP.
 - [x] UI follows DESIGN.md and evaluator information follows PRD.md.

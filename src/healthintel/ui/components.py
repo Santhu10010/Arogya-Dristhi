@@ -781,7 +781,7 @@ def demo_components():
     )
     alert(
         title="Warning Alert",
-        message="Please review the extracted values before proceeding.",
+        message="Please review the entered values before proceeding.",
         variant="warning",
         dismissible=True,
     )

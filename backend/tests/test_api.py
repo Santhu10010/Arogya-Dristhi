@@ -13,6 +13,51 @@ def auth_headers():
     return {"Authorization": f"Bearer {response.json()['accessToken']}"}
 
 
+def test_screening_research_accepts_fictional_examples_and_leaves_pending_scores_empty():
+    path = "/api/v1/screening-research"
+    assert client.get(f"{path}/example-1").status_code == 401
+    headers = auth_headers()
+    response = client.get(f"{path}/example-1", headers=headers)
+    assert response.status_code == 200
+    items = {item["key"]: item for item in response.json()["items"]}
+    assert set(items) == {"diabetes", "blood_pressure", "sleep_apnea", "combined"}
+    assert items["sleep_apnea"]["research_score_percent"] is None
+    assert items["combined"]["research_score_percent"] is None
+    third = client.get(f"{path}/example-3", headers=headers)
+    assert third.status_code == 200
+    assert third.json()["profile"]["age_years"] == 48
+    assert next(item for item in third.json()["items"] if item["key"] == "combined")["research_score_percent"] is None
+    assert client.get(f"{path}/custom", headers=headers).status_code == 404
+    assert client.post(f"{path}/example-1", headers=headers, json={"age_years": 59}).status_code in (404, 405)
+
+
+def test_guidance_returns_actions_independent_of_models():
+    path = "/api/v1/screening-guidance"
+    adult = {"adult_scope_confirmed": True}
+    assert client.post(path, json=adult).status_code == 401
+    headers = auth_headers()
+    cases = [
+        ({}, "routine"),
+        ({"age": 35, "bmi": 25}, "appointment"),
+        ({"sleep_symptoms": True}, "appointment"),
+        ({"diabetes_symptoms": True, "sleep_symptoms": True}, "prompt"),
+        ({"systolic": 181, "diastolic": 75}, "recheck_now"),
+        ({"systolic": 170, "diastolic": 121, "repeat_very_high_reading": True}, "contact_now"),
+        ({"systolic": 181, "diastolic": 75, "emergency_symptoms": True}, "emergency"),
+    ]
+    for answers, priority in cases:
+        result = client.post(path, headers=headers, json={**adult, **answers})
+        assert result.status_code == 200, result.text
+        data = result.json()
+        assert data["combined"]["priority"] == priority
+        assert {item["key"] for item in data["items"]} == {"diabetes", "blood_pressure", "sleep_apnea"}
+        assert all(item["title"] and item["source_url"] for item in data["items"])
+    for answers in ({"adult_scope_confirmed": False}, {"systolic": 140}, {"model_score": 80}):
+        result = client.post(path, headers=headers, json={**adult, **answers})
+        assert result.status_code == 422
+        assert result.json()["code"] == "SCREENING_INPUT_INVALID"
+
+
 def test_all_three_verified_experimental_modules_are_available():
     response = client.get("/api/v1/domains", headers=auth_headers())
     assert response.status_code == 200
@@ -87,22 +132,10 @@ def test_hash_mismatch_fails_closed():
         module.manifest["model"]["artifact_sha256"] = previous
 
 
-def test_structured_report_extraction_is_local_and_requires_auth():
-    response = client.post("/api/v1/domains/diabetes/report-extractions", json={"fileName": "inputs.csv", "content": "feature_key,value\nage,45\n"})
-    assert response.status_code == 401
-    response = client.post(
-        "/api/v1/domains/diabetes/report-extractions",
-        headers=auth_headers(),
-        json={"fileName": "inputs.csv", "content": "feature_key,value\nage_group,6\n"},
-    )
-    assert response.status_code == 200
-    assert response.json()["candidates"]["age_group"] == 6
-
-    old_report = client.post(
-        "/api/v1/domains/diabetes/report-extractions",
-        headers=auth_headers(),
-        json={"fileName": "old.csv", "content": "feature_key,value\nglucose,130\n"},
-    )
-    assert old_report.status_code == 200
-    assert not old_report.json()["candidates"]
-    assert old_report.json()["errors"]
+def test_report_upload_is_not_exposed():
+    paths = client.get("/openapi.json").json()["paths"]
+    assert "/api/v1/domains/{domain_key}/report-extractions" not in paths
+    headers = auth_headers()
+    for domain in ("cardiovascular", "diabetes", "lifestyle"):
+        response = client.post(f"/api/v1/domains/{domain}/report-extractions", headers=headers, json={})
+        assert response.status_code in (404, 405)

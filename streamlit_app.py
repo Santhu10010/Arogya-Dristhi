@@ -32,6 +32,30 @@ CATEGORY_LABELS = {
 }
 
 
+GUIDANCE_EXAMPLES = (
+    {"age": 38, "bmi": 23.1, "systolic": 112, "diastolic": 72},
+    {"age": 59, "bmi": 32.0, "systolic": 142, "diastolic": 90, "diabetes_family_history": True},
+    {"age": 48, "bmi": 27.0, "systolic": 128, "diastolic": 82, "sleep_symptoms": True},
+)
+GUIDANCE_FIELDS = (
+    "adult_scope_confirmed", "age", "bmi", "systolic", "diastolic",
+    "emergency_symptoms", "diabetes_symptoms", "diabetes_family_history",
+    "known_diabetes", "repeat_very_high_reading", "sleep_symptoms",
+)
+
+
+def load_guidance_example(domain, flow, example):
+    """Replace every form field and remove any previous result."""
+    defaults = {key: False for key in GUIDANCE_FIELDS}
+    defaults.update(age=None, bmi=None, systolic=None, diastolic=None)
+    defaults.update(example)
+    defaults["adult_scope_confirmed"] = True
+    for key, value in defaults.items():
+        st.session_state[f"{domain}_guidance_{key}"] = value
+    flow.pop("screening_guidance_result", None)
+    flow["screening_guidance_example"] = True
+
+
 class ApiError(Exception):
     pass
 
@@ -100,6 +124,130 @@ def home(modules):
                 module["ui"]["action_label"], key=f'open_{module["domain_key"]}',
                 on_click=select_page, args=(module["display_name"],),
             )
+
+
+def screening_guidance(domain, flow):
+    st.header("What to do next", anchor="model-follow-up")
+    st.write(
+        "Check possible next steps for diabetes, blood pressure, and sleep symptoms "
+        "using published U.S. screening guidance."
+    )
+    st.warning(
+        "New chest pain, severe trouble breathing, or sudden weakness, vision changes, or "
+        "trouble speaking can be urgent. Call your local emergency number now if any of "
+        "these are happening."
+    )
+    with st.expander("Answer screening questions"):
+        st.caption("Fictional examples for demonstration only. Review and edit every answer before submitting.")
+        with st.container(horizontal=True):
+            for number, example in enumerate(GUIDANCE_EXAMPLES, 1):
+                st.button(f"Demo Data {number}", key=f"{domain}_guidance_demo_{number}",
+                          on_click=load_guidance_example, args=(domain, flow, example))
+        if flow.get("screening_guidance_example"):
+            st.info("Fictional demo answers loaded. These are not your personal answers.")
+        with st.form(f"{domain}_screening_guidance"):
+            adult = st.checkbox("I am 18 or older and am neither pregnant nor recently postpartum.", key=f"{domain}_guidance_adult_scope_confirmed")
+            fields = st.columns(2)
+            with fields[0]:
+                age = st.number_input("Age (optional)", min_value=18, max_value=120, value=None, key=f"{domain}_guidance_age")
+                systolic = st.number_input(
+                    "Systolic blood pressure (optional, mmHg)", min_value=30, max_value=400, value=None, key=f"{domain}_guidance_systolic"
+                )
+            with fields[1]:
+                bmi = st.number_input(
+                    "BMI (optional)", min_value=8.0, max_value=120.0, value=None, step=0.1, key=f"{domain}_guidance_bmi"
+                )
+                diastolic = st.number_input(
+                    "Diastolic blood pressure (optional, mmHg)", min_value=15, max_value=300, value=None, key=f"{domain}_guidance_diastolic"
+                )
+            st.caption("Use both numbers from the same measurement. Select any statements that apply.")
+            answers = {
+                "adult_scope_confirmed": adult,
+                "age": age,
+                "bmi": bmi,
+                "systolic": systolic,
+                "diastolic": diastolic,
+                "emergency_symptoms": st.checkbox("I have one of the urgent warning signs listed above.", key=f"{domain}_guidance_emergency_symptoms"),
+                "diabetes_symptoms": st.checkbox(
+                    "I have unusual thirst, frequent urination, or unexplained weight loss.", key=f"{domain}_guidance_diabetes_symptoms"
+                ),
+                "diabetes_family_history": st.checkbox("I have a family history of diabetes.", key=f"{domain}_guidance_diabetes_family_history"),
+                "known_diabetes": st.checkbox("A clinician has already diagnosed me with diabetes.", key=f"{domain}_guidance_known_diabetes"),
+                "repeat_very_high_reading": st.checkbox(
+                    "My entered blood pressure is still above 180 systolic or 120 diastolic "
+                    "after rechecking at least a minute later.", key=f"{domain}_guidance_repeat_very_high_reading"
+                ),
+                "sleep_symptoms": st.checkbox(
+                    "I frequently snore loudly, gasp or stop breathing in my sleep, "
+                    "or feel excessively sleepy during the day.", key=f"{domain}_guidance_sleep_symptoms"
+                ),
+            }
+            submitted = st.form_submit_button("See next steps", type="primary")
+        if submitted:
+            flow.pop("screening_guidance_result", None)
+            if not adult:
+                st.error("This check is for adults outside pregnancy and the recent postpartum period.")
+            else:
+                try:
+                    flow["screening_guidance_result"] = request("/api/v1/screening-guidance", answers)
+                except ApiError as exc:
+                    st.error(str(exc))
+        if not (result := flow.get("screening_guidance_result")):
+            return
+        st.caption("Based on the last submitted answers" + (" — fictional demo." if flow.get("screening_guidance_example") else "."))
+        combined = result["combined"]
+        st.subheader(f'Combined next step · {combined["title"]}')
+        if combined["priority"] in {"emergency", "contact_now"}:
+            st.error(combined["detail"])
+        elif combined["priority"] in {"prompt", "recheck_now"}:
+            st.warning(combined["detail"])
+        else:
+            st.info(combined["detail"])
+        for item in result["items"]:
+            with st.container(border=True):
+                st.subheader(item["condition"])
+                st.markdown(f'**{item["title"]}**')
+                st.write(item["detail"])
+                st.link_button(f'{item["condition"]} guidance source', item["source_url"])
+
+
+def screening_research(domain, flow):
+    st.header("Screening research")
+    st.write("Compare experimental model scores for fictional profiles and see what testing each model studies.")
+    selected = None
+    with st.container(horizontal=True):
+        for number in range(1, 4):
+            if st.button(f"Run example {number}", key=f"{domain}_screening_research_{number}"):
+                selected = number
+    if selected:
+        flow.pop("screening_example", None)
+        example = f"example-{selected}"
+        with st.spinner("Running the research example…"):
+            flow["screening_example"] = request(f"/api/v1/screening-research/{example}")
+    if not (result := flow.get("screening_example")):
+        return
+
+    profile = result["profile"]
+    sex = "Male" if profile["recorded_sex"] else "Female"
+    smoking = "Current smoker" if profile["current_smoker"] else "Not a current smoker"
+    st.caption(
+        f'Fictional profile · Age {profile["age_years"]} · {sex} · BMI {profile["bmi"]} · '
+        f'Waist {profile["waist_circumference_cm"]:g} cm · '
+        f'BP {profile["systolic_bp_mmhg"]:g}/{profile["diastolic_bp_mmhg"]:g} mmHg · {smoking}'
+    )
+    for item in result["items"]:
+        with st.container(border=True):
+            st.subheader(item["title"])
+            st.write(item["target"])
+            if item["research_score_percent"] is not None:
+                st.metric("Experimental score", f'{item["research_score_percent"]:g}%')
+            st.caption(item["status"])
+            st.write(item["guidance"])
+            if item["guidance_url"]:
+                st.link_button(
+                    f'Read {item["title"].lower()} screening guidance',
+                    item["guidance_url"],
+                )
 
 
 def select_page(page):
@@ -194,39 +342,6 @@ def clear_assessment(domain):
             del st.session_state[key]
 
 
-def report_candidates(endpoint, prefix, max_upload_mb, flow):
-    st.caption("Upload a structured CSV with feature_key,value headers or a JSON object keyed by feature name.")
-    uploaded = st.file_uploader(
-        "Structured report", type=["csv", "json"], max_upload_size=max_upload_mb,
-        key=f"{prefix}_file", on_change=clear_extraction, args=(prefix, flow),
-    )
-    if st.button("Extract report values", disabled=uploaded is None, key=f"{prefix}_extract"):
-        clear_extraction(prefix, flow)
-        try:
-            with st.spinner("Extracting values locally…"):
-                extracted = request(endpoint, {"fileName": uploaded.name, "content": uploaded.getvalue().decode("utf-8")})
-        except UnicodeDecodeError:
-            st.error("Use a UTF-8 CSV or JSON file.")
-        else:
-            for error in extracted["errors"]:
-                st.error(error)
-            if extracted["candidates"]:
-                st.session_state[f"{prefix}_candidates"] = extracted["candidates"]
-            elif not extracted["errors"]:
-                st.warning("The file contains no supported values.")
-    return st.session_state.get(f"{prefix}_candidates")
-
-
-def clear_extraction(prefix, flow):
-    # New uploads must not inherit edits or confirmation from the prior file.
-    if flow.get("draft_mode") == "Upload a report":
-        flow.pop("draft", None)
-        flow.pop("draft_mode", None)
-    for key in list(st.session_state):
-        if key == f"{prefix}_candidates" or key.startswith(f"{prefix}_field_"):
-            del st.session_state[key]
-
-
 def input_table(values, features):
     st.dataframe([
         {"Feature": features[key]["display_label"], "Value": value_label(key, value), "Unit": features[key]["unit"]}
@@ -234,9 +349,96 @@ def input_table(values, features):
     ], hide_index=True)
 
 
+def illustrative_score_band(value):
+    """Display-only grouping; these bounds are not model or clinical thresholds."""
+    if not isinstance(value, (int, float)) or not 0 <= value <= 1:
+        return None
+    if value < 0.34:
+        return "Lower score band (0% to below 34%)"
+    if value < 0.67:
+        return "Middle score band (34% to below 67%)"
+    return "Higher score band (67% to 100%)"
+
+
+def score_outcome_description(domain):
+    """Describe the positive outcome without interpreting the score as risk."""
+    return {
+        "cardiovascular": "This score relates to recorded significant coronary artery narrowing in the Cleveland study.",
+        "diabetes": "This score relates to self-reported existing clinician-diagnosed diabetes in the BRFSS survey, not future diabetes.",
+        "lifestyle": "This score relates to fair or poor self-rated general health in the NHANES survey, not a disease diagnosis.",
+    }.get(domain)
+
+
+def score_scale_explanation(value):
+    """Describe only the numeric position in the arbitrary display scale."""
+    if illustrative_score_band(value) is None:
+        return None
+    if value < 0.34:
+        return "For these inputs, the model's output is toward the lower end of its scale."
+    if value < 0.67:
+        return "For these inputs, the model's output is in the middle part of its scale."
+    return "For these inputs, the model's output is toward the upper end of its scale."
+
+
+def show_model_estimates(combined=None):
+    st.header("Model scores and health context")
+    st.caption(
+        "Scores use a 0–100% experimental scale. Each study comparison describes "
+        "where the score falls in that model’s reference group."
+    )
+    models = (
+        ("cardiovascular", "Cardiovascular"),
+        ("diabetes", "Diabetes"),
+        ("lifestyle", "Lifestyle"),
+    )
+    columns = st.columns(4, border=True)
+    for column, (domain, name) in zip(columns[:3], models, strict=True):
+        with column:
+            st.subheader(name)
+            estimate = st.session_state.get(f"{domain}_flow", {}).get("result")
+            if estimate is None:
+                st.caption("No estimate yet")
+                st.button(
+                    f"Run {name} estimate", key=f"overview_open_{domain}",
+                    on_click=select_page, args=(name,),
+                )
+                continue
+            if description := score_outcome_description(domain):
+                st.markdown("**Study outcome**")
+                st.caption(description)
+            st.metric("Experimental model score", f'{estimate["output"]["value"]:.2%}')
+            band = illustrative_score_band(estimate["output"]["value"])
+            if band:
+                st.caption(f"Illustrative only: {band}")
+                st.caption(score_scale_explanation(estimate["output"]["value"]))
+                st.caption("Arbitrary display range; not health risk, probability, or diagnosis.")
+            comparison = estimate.get("study_comparison")
+            target = comparison["target_summary"] if comparison else estimate["target_name"]
+            st.markdown(f"**Health context** · {target}")
+            st.caption(comparison["band_label"] if comparison else "Study comparison unavailable")
+    with columns[3]:
+        st.subheader("Combined")
+        st.markdown("**Prediction score pending**")
+        st.caption("Training requires verified test results for all three conditions in the same participants.")
+        if combined:
+            st.markdown(f'**Combined next step** · {combined["title"]}')
+        label = "Review screening guidance" if combined else "Check combined follow-up"
+        st.markdown(f"[{label}](#model-follow-up)")
+
+
 def show_result(result, features):
     comparison = result.get("study_comparison")
     with st.container(border=True):
+        score = result["output"]["value"]
+        band = illustrative_score_band(score)
+        st.markdown("**Study outcome**")
+        st.write(score_outcome_description(result.get("domain_key")) or result["target_name"])
+        if band:
+            st.metric("Experimental model score", f"{score:.2%}")
+            st.write(f"**Illustrative score band:** {band}")
+            st.write(score_scale_explanation(score))
+            st.caption("This score is not a diagnosis or a personal probability.")
+            st.caption("These ranges are arbitrary display groupings, not validated health-risk categories, probabilities, diagnoses, or clinical thresholds.")
         if comparison:
             st.subheader(comparison["band_label"])
             st.metric("Study comparison", f'{comparison["percent"]}%')
@@ -292,7 +494,7 @@ def show_result(result, features):
         st.write(f"• {limitation}")
 
 
-def assessment(module, max_upload_mb):
+def assessment(module):
     domain = module["domain_key"]
     endpoint = f"/api/v1/domains/{domain}"
     st.title(module["display_name"])
@@ -308,7 +510,12 @@ def assessment(module, max_upload_mb):
     features = {f["feature_key"]: f for f in sorted(module["features"], key=lambda f: f["display_order"])}
     flow = st.session_state.setdefault(f"{domain}_flow", {})
     if "result" in flow:
+        overview = st.container()
         show_result(flow["result"], features)
+        screening_guidance(domain, flow)
+        with overview:
+            show_model_estimates(flow.get("screening_guidance_result", {}).get("combined"))
+        screening_research(domain, flow)
         st.button("Start over", on_click=clear_assessment, args=(domain,))
     elif "inputs" in flow:
         st.subheader("Review values")
@@ -323,36 +530,21 @@ def assessment(module, max_upload_mb):
             st.session_state.pop(f"{domain}_ack", None)
             st.rerun()
     else:
-        modes = ["Manual entry"] if domain == "lifestyle" else ["Manual entry", "Upload a report"]
-        mode = st.segmented_control(
-            "Input method", modes, default=flow.get("draft_mode", modes[0]), selection_mode="single",
-            required=True, key=f"{domain}_method",
-        )
-        if mode == "Upload a report":
-            initial = report_candidates(f"{endpoint}/report-extractions", f"{domain}_report", max_upload_mb, flow)
-            if initial is None and not (flow.get("draft_mode") == mode and "draft" in flow):
-                return
-        else:
-            initial = {}
-        if flow.get("draft_mode") == mode:
-            initial = flow.get("draft") or initial
-        render_form(domain, mode, features, initial or {}, flow)
+        render_form(domain, features, flow)
 
 
-def render_form(domain, mode, features, initial, flow):
-    report = mode == "Upload a report"
-    prefix = f"{domain}_{'report' if report else 'manual'}_field"
-    if not report:
-        st.caption("Load fictional demo data to replace the form values. You can edit them before reviewing.")
-        with st.container(horizontal=True):
-            for number, preset in enumerate(DEMO_INPUTS[domain], start=1):
-                if st.button(f"Demo Data {number}", key=f"{domain}_demo_{number}"):
-                    initial = preset
-                    flow.update(draft=preset.copy(), draft_mode=mode, demo_revision=flow.get("demo_revision", 0) + 1)
-        # A new widget key lets the preset replace a previously entered draft.
-        prefix = f"{prefix}_{flow.get('demo_revision', 0)}"
+def render_form(domain, features, flow):
+    initial = flow.get("draft", {})
+    st.caption("Load fictional demo data to replace the form values. You can edit them before reviewing.")
+    with st.container(horizontal=True):
+        for number, preset in enumerate(DEMO_INPUTS[domain], start=1):
+            if st.button(f"Demo Data {number}", key=f"{domain}_demo_{number}"):
+                initial = preset
+                flow.update(draft=preset.copy(), demo_revision=flow.get("demo_revision", 0) + 1)
+    # A new widget key lets the preset replace a previously entered draft.
+    prefix = f"{domain}_manual_field_{flow.get('demo_revision', 0)}"
     with st.form(f"{domain}_inputs"):
-        st.subheader("Review extracted values" if report else "Enter values")
+        st.subheader("Enter values")
         columns = st.columns(2)
         inputs = {}
         for index, (key, feature) in enumerate(features.items()):
@@ -360,18 +552,15 @@ def render_form(domain, mode, features, initial, flow):
                 value = input_field(feature, initial.get(key), prefix)
             if value is not None:
                 inputs[key] = value
-        confirmed = not report or st.checkbox("I reviewed and confirmed the extracted values.", key=f"{prefix}_confirmed")
         submitted = st.form_submit_button("Review values", type="primary")
     if submitted:
         schema = ModuleSchema(domain, list(features.values()))
         errors = schema.validate_inputs(inputs)
-        if not confirmed:
-            st.error("Confirm the extracted values before continuing.")
         for messages in errors.values():
             for message in messages:
                 st.error(message)
-        if confirmed and not errors:
-            flow.update(inputs=inputs, draft_mode=mode)
+        if not errors:
+            flow["inputs"] = inputs
             st.rerun()
     st.button("Clear assessment", on_click=clear_assessment, args=(domain,))
 
@@ -401,7 +590,7 @@ def main():
         name = st.selectbox("Module", list(modules))
         evidence(modules[name])
     else:
-        assessment(modules[page], response["max_upload_mb"])
+        assessment(modules[page])
 
 
 try:

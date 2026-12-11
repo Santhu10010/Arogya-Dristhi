@@ -31,10 +31,6 @@ class Settings:
         self.module_config_dir = self._resolve_path("HEALTHINTEL_MODULE_CONFIG_DIR", "config/modules")
         self.data_dir = self._resolve_path("HEALTHINTEL_DATA_DIR", "data")
 
-        # Upload limits
-        self.max_upload_mb: int = int(os.getenv("HEALTHINTEL_MAX_UPLOAD_MB", "10"))
-        self.max_upload_bytes: int = self.max_upload_mb * 1024 * 1024
-
         # Theme
         self.theme: str = os.getenv("HEALTHINTEL_THEME", "system")
 
@@ -69,10 +65,6 @@ class Settings:
         if not (1 <= self.port <= 65535):
             raise ValueError(f"HEALTHINTEL_PORT must be between 1 and 65535, got {self.port}")
 
-        # Upload size
-        if self.max_upload_mb <= 0:
-            raise ValueError(f"HEALTHINTEL_MAX_UPLOAD_MB must be positive, got {self.max_upload_mb}")
-
         # Theme
         valid_themes = {"light", "dark", "system"}
         if self.theme not in valid_themes:
@@ -94,7 +86,6 @@ class Settings:
             "log_level": self.log_level,
             "host": self.host,
             "port": self.port,
-            "max_upload_mb": self.max_upload_mb,
             "theme": self.theme,
             "base_dir": str(self.base_dir),
             "model_dir": str(self.model_dir),

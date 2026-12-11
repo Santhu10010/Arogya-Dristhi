@@ -15,10 +15,9 @@ Every route below maps to a PRD feature and to one or more DATABASE.md metadata 
 | Model catalog/features | FR-1, FR-6 evaluator-facing model information | model_versions, model_features | Mapped |
 | Dataset provenance | FR-6 evaluator information; dataset provenance requirements | datasets, model_dataset_usage | Mapped |
 | Evaluation/release status | FR-4 output metadata, FR-6 evaluator information, release acceptance criteria | model_evaluations, evaluation_metrics, evaluation_class_counts, model_release_reviews | Mapped |
-| Report extraction | FR-3 constrained report upload and user confirmation | model_features (to resolve the allowed fields); **no reports/extractions table by design** | Transient response only; uploaded report/candidates are not persisted. A persistent report resource would be an unapproved feature/schema gap. |
 | Prediction | FR-2, FR-4, FR-5 | model_versions, model_features (read for inference); **no predictions/assessments table by design** | Transient response only; input, output, and explanation are not saved. A prediction-history API would be an unapproved feature/schema gap. |
 
-No endpoint is provided for accounts, saved assessments, report storage, prediction history, model training, changing model status, or editing catalog records: those features are absent from the PRD or prohibited by its MVP/privacy boundary. Database writes for catalog/release work remain controlled migration or maintainer workflows, not public REST endpoints.
+No endpoint is provided for accounts, saved assessments, report upload or storage, prediction history, model training, changing model status, or editing catalog records: those features are absent from the PRD or prohibited by its MVP/privacy boundary. Database writes for catalog/release work remain controlled migration or maintainer workflows, not public REST endpoints.
 
 ## 2. API-wide conventions
 
@@ -28,13 +27,12 @@ No endpoint is provided for accounts, saved assessments, report storage, predict
 - Local development base URL: http://127.0.0.1:8000/api/v1 when running the Streamlit edition (`python -m backend.dev_server`).
 - Request/response encoding: UTF-8 JSON.
 - JSON endpoints send Accept: application/json and Content-Type: application/json when a body exists.
-- Report upload uses multipart/form-data; the client must set the multipart boundary.
 - Error responses use Content-Type: application/problem+json.
 - Timestamps are ISO 8601/RFC 3339 UTC strings ending in Z.
 
 ### Authentication and roles
 
-Supabase Authentication is integrated exclusively for researcher identity and session gating (email/password over HTTPS with server-side token verification via get_user(jwt)). No health inputs, reports, predictions, or model explanations are ever sent to Supabase or remote storage.
+Supabase Authentication is integrated exclusively for researcher identity and session gating (email/password over HTTPS with server-side token verification via get_user(jwt)). No health inputs, predictions, or model explanations are ever sent to Supabase or remote storage.
 
 If a future deployment is reachable off-machine, authentication and authorization are a release prerequisite. The PRD/DATABASE.md do not define an HTTP identity provider or end-user role, so this document does not invent one. The HTTP app must then authenticate users through an approved mechanism, continue using healthintel_app for reads, and keep catalog-admin and migrator privileges outside the request-serving process. No admin HTTP role or write endpoint is defined.
 
@@ -64,8 +62,8 @@ Collection endpoints use offset pagination:
 
 The MVP has no HTTP API; these are proposed safeguards if the adapter is added:
 
-- Local loopback: no hard throttle by default; enforce upload size and prevent duplicate in-flight submissions.
-- Any future network-accessible deployment: 120 read requests/minute per authenticated principal; 20 prediction requests/minute; 5 report-extraction requests/minute. Maximum upload size is configured by HEALTHINTEL_MAX_UPLOAD_MB and must be disclosed in the UI.
+- Local loopback: no hard throttle by default; prevent duplicate in-flight submissions.
+- Any future network-accessible deployment: 120 read requests/minute per authenticated principal; 20 prediction requests/minute.
 - Return 429 with Retry-After seconds when a limit is exceeded. Do not log request bodies to enforce limits.
 - These limits are starting values, not measured capacity guarantees; review them before deployment.
 
@@ -105,7 +103,7 @@ Rules:
 
 - type is a stable problem URI; title is short; status matches the HTTP status; detail is safe, plain-language guidance.
 - code is a stable machine-readable code. errors is optional and used for field-level problems.
-- Never include stack traces, health input values, uploaded text, model internals, or secrets in an error.
+- Never include stack traces, health input values, model internals, or secrets in an error.
 - A request_id is returned in the X-Request-ID response header for both success and error responses.
 - 404 responses do not reveal whether a private artifact exists.
 
@@ -393,55 +391,7 @@ Rules:
 
 - **Errors:** 400 INVALID_ID; 404 MODEL_NOT_FOUND; 429 RATE_LIMITED; 500 INTERNAL_ERROR.
 
-### 4.5 Transient report extraction
-
-#### POST /api/v1/domains/{domain_key}/report-extractions
-
-- **Purpose:** Parse only an explicitly supported structured report format into candidate values for user review. This endpoint never confirms fields and never predicts.
-- **PRD feature:** FR-3.
-- **Database tables:** model_features (allowed fields/schema); model_versions (domain/model schema lookup). **No report/extraction table:** request bytes and candidates are transient and must not be persisted.
-- **Authentication:** No for loopback-only local API; read-only database role healthintel_app.
-- **Request headers:** Accept: application/json; Content-Type: multipart/form-data; optional X-Request-ID. Do not manually set the multipart boundary.
-- **Request body:** One file field named report.
-- **Example request (conceptual):**
-
-~~~http
-POST /api/v1/domains/cardiovascular/report-extractions
-Accept: application/json
-Content-Type: multipart/form-data; boundary=<client-generated>
-
-report: <supported structured report file bytes>
-~~~
-
-- **Success 200 example:**
-
-~~~json
-{
-  "extraction_id": "transient_01J9EXAMPLE",
-  "domain_key": "cardiovascular",
-  "expires_at": "2026-11-08T11:05:00Z",
-  "confirmation_required": true,
-  "candidates": [
-    {
-      "feature_key": "systolic_bp",
-      "candidate_value": 120,
-      "unit": "mmHg",
-      "status": "needs_confirmation"
-    },
-    {
-      "feature_key": "unsupported_field",
-      "candidate_value": null,
-      "unit": null,
-      "status": "unsupported"
-    }
-  ]
-}
-~~~
-
-- **Errors:** 400 MALFORMED_UPLOAD_OR_DOMAIN; 404 DOMAIN_NOT_FOUND; 409 DOMAIN_NOT_AVAILABLE; 413 UPLOAD_TOO_LARGE; 415 UNSUPPORTED_MEDIA_TYPE_OR_TEMPLATE; 422 REPORT_UNREADABLE_OR_AMBIGUOUS; 429 RATE_LIMITED; 500 EXTRACTION_FAILED.
-- **Privacy:** Do not persist report bytes, parsed text, or candidates. The extraction_id is a short-lived opaque session reference, not a durable resource. A later user confirmation is supplied with the prediction request; there is no PATCH/PUT report endpoint.
-
-### 4.6 Prediction
+### 4.5 Prediction
 
 #### POST /api/v1/domains/{domain_key}/predictions
 
@@ -450,7 +400,7 @@ report: <supported structured report file bytes>
 - **Database tables:** model_versions and model_features are read to resolve an eligible model and schema. **No predictions/assessments table:** the result and submitted values are not persisted.
 - **Authentication:** No for loopback-only local API; read-only database role healthintel_app. No remote deployment is permitted until an HTTP authentication policy is approved.
 - **Request headers:** Accept: application/json; Content-Type: application/json; optional X-Request-ID.
-- **Request body:** domain-scoped confirmed values, their units, and optional model version pin. For report-derived values, client must explicitly attest that candidates were reviewed. The service still validates the schema/ranges.
+- **Request body:** domain-scoped confirmed values, their units, and optional model version pin. The service still validates the schema/ranges.
 - **Example request:**
 
 ~~~json
@@ -460,8 +410,7 @@ report: <supported structured report file bytes>
   "values": {
     "age_years": {"value": 52, "unit": "years"},
     "systolic_bp": {"value": 120, "unit": "mmHg"}
-  },
-  "report_values_confirmed": false
+  }
 }
 ~~~
 
@@ -504,6 +453,14 @@ report: <supported structured report file bytes>
 - **Safety:** Output is a score/class unless the model contract declares a calibrated probability. Include probability=true only when output_kind is probability and calibration evidence is approved. Never return treatment advice or a diagnosis. Use a generic error for internal artifact failures; do not disclose filesystem paths or internals.
 - **Study comparison:** The local demo API can also return `study_comparison` with a whole-number percentage, a plain-language band, the reference cohort label and size, and the outcome studied. The percentage describes the share of cohort model outputs at or below the example output after grouping in steps of 0.001. It is a score rank, not a personal probability. When a matching aggregate reference is unavailable, this field is null and the original model output remains available in technical details.
 
+### Screening research preview
+
+`GET /api/v1/screening-research/{example_key}` requires a local demo session. Accepted keys are `example-1`, `example-2`, and `example-3`, which select fixed fictional profiles held by the server. The response contains the profile and four ordered research result items with target, status, general guidance, optional source URL, and a nullable `research_score_percent` on the experimental 0–100 scale. Missing or unreleased artifacts produce null scores. Unknown keys return 404. The route accepts no personal inputs and has no database table or persistence.
+
+### Screening next steps
+
+`POST /api/v1/screening-guidance` requires a demo session. Send `adult_scope_confirmed: true` with optional age, BMI, a paired systolic and diastolic reading in mmHg, and boolean answers for relevant symptoms or screening history. The server evaluates the reference-based criteria and returns three actions plus the combined next step. Invalid or out-of-scope inputs return 422. The endpoint accepts no model score, returns no probability, and has no persistence or database table.
+
 ## 5. Status code and error catalog
 
 | Status | Meaning | Typical stable codes |
@@ -511,11 +468,10 @@ report: <supported structured report file bytes>
 | 400 | Malformed path/query/body | INVALID_ID, INVALID_QUERY, MALFORMED_BODY_OR_DOMAIN |
 | 404 | Resource absent or not visible to this caller | DOMAIN_NOT_FOUND, MODEL_NOT_FOUND, DATASET_NOT_FOUND |
 | 409 | Resource exists but is not in a state that allows the action | MODEL_UNAVAILABLE, MODEL_NOT_PUBLISHED, EVIDENCE_GATE_BLOCKED |
-| 413 | Upload exceeds configured limit | UPLOAD_TOO_LARGE |
-| 415 | Content type or report template is unsupported | UNSUPPORTED_MEDIA_TYPE_OR_TEMPLATE |
-| 422 | Syntactically valid request fails input/semantic validation | INPUT_VALIDATION_FAILED, REPORT_UNREADABLE_OR_AMBIGUOUS, CONFIRMATION_REQUIRED |
+| 415 | Content type is unsupported | UNSUPPORTED_MEDIA_TYPE |
+| 422 | Syntactically valid request fails input/semantic validation | INPUT_VALIDATION_FAILED |
 | 429 | Rate limit exceeded | RATE_LIMITED; include Retry-After |
-| 500 | Unexpected application error | INTERNAL_ERROR, EXTRACTION_FAILED, INFERENCE_OR_EXPLANATION_FAILED |
+| 500 | Unexpected application error | INTERNAL_ERROR, INFERENCE_OR_EXPLANATION_FAILED |
 | 503 | Required model artifact/service is unavailable | MODEL_ARTIFACT_UNAVAILABLE |
 
 All statuses use the standard Problem Details structure in Section 3.
@@ -524,10 +480,10 @@ All statuses use the standard Problem Details structure in Section 3.
 
 1. **No HTTP API in MVP:** ARCHITECTURE.md calls for in-process Streamlit-to-Python services. Do not implement these routes until a separate-process or hosted API is justified.
 2. **Prediction persistence mismatch:** PRD supports generating predictions, while DATABASE.md intentionally has no predictions table. The prediction endpoint is transient and reads model metadata only. Adding history or persistence would require a PRD/database/privacy change.
-3. **Report persistence mismatch:** PRD supports upload and user-confirmed extraction, while DATABASE.md intentionally has no report table. Extraction is transient and has no durable resource URL.
+3. **Manual input only:** The application has no report upload or extraction endpoint and no report storage table.
 4. **Authentication gap:** The PRD defines no users, login, or HTTP identity roles. Local-only routes are unauthenticated and loopback-bound; remote exposure is blocked until auth and authorization are designed.
 5. **Database tables without public CRUD endpoints:** model_dataset_usage, evaluation_class_counts, evaluation_metrics, and model_release_reviews are exposed only through read-only joined resources. They have no independent public write routes because the PRD does not define catalog administration as an app feature.
 6. **Seed examples are illustrative only:** API response examples show shape, not actual Arogya Dristhi model results. Do not present example IDs, datasets, scores, or dates as measured project evidence.
-7. **Open model-specific details:** final feature schemas, report templates, accepted file types, model target/output semantics, artifact IDs, and rate limits must be supplied from the actual module contracts before implementation.
+7. **Open model-specific details:** final feature schemas, model target/output semantics, artifact IDs, and rate limits must be supplied from the actual module contracts before implementation.
 
 This API contract does not authorize adding endpoints or persistence outside the PRD and DATABASE.md. Any proposed endpoint without both a PRD feature and table mapping must be listed as a gap and remain out of scope until those source documents are updated.

@@ -178,7 +178,7 @@ def render_auth_wall() -> bool:
         with st.container(border=True):
             st.subheader("Data isolation", icon=":material/shield_lock:")
             st.write(
-                "Supabase Auth verifies identity only. Health inputs, uploaded reports, "
+                "Supabase Auth verifies identity only. Health inputs, "
                 "predictions, and explanations are not sent to Supabase."
             )
             st.caption("Credentials are transmitted to Supabase Auth over HTTPS for sign-in.")

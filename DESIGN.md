@@ -121,8 +121,8 @@ At all sizes, preserve logical reading order. Never hide critical warnings, limi
 ### 5.4 Screen: Estimation Workflow & Explanations (Cardiovascular, Diabetes, Lifestyle)
 
 - **Context & Switcher Bar:** Breadcrumb to Home, domain title + icon, active model version (`v1.0.0` / `v2.0.0`) + calibration status, and quick module switcher tabs.
-- **3-Step Progress Strip:** `1. Enter or upload values → 2. Review values → 3. View score & explanation`, with `Enter manually` / `Upload a supported report` mode tabs on Step 1.
-- **Step 1 (8/4 grid):** 8-column manual form (with units, accepted ranges, inline validation) OR structured CSV/JSON dropzone + candidate review table (with mandatory unchecked confirmation checkbox). 4-column sidebar displays `Study Evaluation Snapshot` (`ROC-AUC`, `Recall`, `Specificity`, `Accuracy` metrics, algorithm & calibration summary, `Read full model card`) and `Temporary Session Privacy`.
+- **3-Step Progress Strip:** `1. Enter values → 2. Review values → 3. View score & explanation`.
+- **Step 1 (8/4 grid):** 8-column manual form (with units, accepted ranges, inline validation). 4-column sidebar displays `Study Evaluation Snapshot` (`ROC-AUC`, `Recall`, `Specificity`, `Accuracy` metrics, algorithm & calibration summary, `Read full model card`) and `Temporary Session Privacy`.
 - **Step 2 (`Review before estimating`):** Complete read-only table of every confirmed feature, value, and unit; `Edit information` and `View model estimate` actions.
 - **Step 3 (`Results & Explanations`):**
   - Persistent `Warning` notice emphasizing non-diagnostic educational use.

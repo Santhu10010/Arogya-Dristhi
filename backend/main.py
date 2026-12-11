@@ -11,11 +11,12 @@ from typing import Any
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import ValidationError
 
 from src.healthintel.services.model_registry import registry
 from src.healthintel.services.prediction import prediction_service
-from src.healthintel.services.report_parser import report_parser_service
-from config.settings import settings
+from src.healthintel.services.screening_guidance import GuidanceInputs, recommend
+from src.healthintel.services.screening_research import EXAMPLES, run_example
 
 app = FastAPI(title="Arogya Drishti experimental demo API")
 _sessions: dict[str, dict[str, str]] = {}
@@ -110,7 +111,7 @@ def sign_out(authorization: str | None = Header(default=None)) -> dict[str, bool
 @app.get("/api/v1/domains")
 def domains(authorization: str | None = Header(default=None)) -> dict[str, Any]:
     require_session(authorization)
-    return {"items": [module_payload(key) for key in ("cardiovascular", "diabetes", "lifestyle")], "max_upload_mb": settings.max_upload_mb}
+    return {"items": [module_payload(key) for key in ("cardiovascular", "diabetes", "lifestyle")]}
 
 
 @app.get("/api/v1/domains/{domain_key}")
@@ -139,18 +140,27 @@ async def prediction(domain_key: str, payload: dict[str, Any], authorization: st
     return result
 
 
-@app.post("/api/v1/domains/{domain_key}/report-extractions")
-async def report_extraction(domain_key: str, payload: dict[str, Any], authorization: str | None = Header(default=None)) -> dict[str, Any]:
+@app.get("/api/v1/screening-research/{example_key}")
+def screening_research(example_key: str, authorization: str | None = Header(default=None)) -> dict:
     require_session(authorization)
-    file_name = payload.get("fileName")
-    content = payload.get("content")
-    if not isinstance(file_name, str) or not isinstance(content, str):
-        raise problem(400, "MALFORMED_UPLOAD", "Malformed upload", "Provide a file name and structured CSV or JSON content.")
+    if example_key not in EXAMPLES:
+        raise problem(404, "EXAMPLE_NOT_FOUND", "Example not found", "Choose a fictional research example.")
+    return run_example(example_key)
+
+
+@app.post("/api/v1/screening-guidance")
+def screening_guidance(payload: dict[str, Any], authorization: str | None = Header(default=None)) -> dict:
+    require_session(authorization)
     try:
-        candidates, errors = report_parser_service.parse_uploaded_file(content.encode("utf-8"), file_name, domain_key)
-    except ValueError as exc:
-        raise problem(422, "EXTRACTION_FAILED", "Report extraction unavailable", str(exc)) from exc
-    return {"candidates": candidates, "errors": errors}
+        inputs = GuidanceInputs.model_validate(payload)
+    except ValidationError as exc:
+        errors = exc.errors(include_input=False, include_context=False, include_url=False)
+        message = errors[0]["msg"].removeprefix("Value error, ")
+        field = errors[0]["loc"]
+        label = str(field[0]).replace("_", " ").capitalize() if field else ""
+        detail = f"{label}. {message}" if label else message
+        raise problem(422, "SCREENING_INPUT_INVALID", "Check the screening answers", detail) from exc
+    return recommend(inputs)
 
 
 _dist_dir = Path(__file__).resolve().parents[1] / "dist"

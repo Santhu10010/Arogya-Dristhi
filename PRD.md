@@ -7,7 +7,7 @@
 
 ## 1. Product summary
 
-Arogya Dristhi is a small, explainable experimental academic-demo prototype with separate cardiovascular, diabetes, and lifestyle modules. Users enter health information in forms or upload a supported diagnostic report, review any extracted values, and then request an artifact-backed experimental model score. The app presents the values used, model output, an explanation of influential inputs, and the model's data and evaluation limitations.
+Arogya Dristhi is a small, explainable experimental academic-demo prototype with separate cardiovascular, diabetes, and lifestyle modules. Users enter or load demo values in forms, review them, and then request an artifact-backed experimental model score. The app presents the values used, model output, an explanation of influential inputs, and the model's data and evaluation limitations.
 
 The product is for individual health-awareness learning. It is not a diagnostic device, does not provide treatment advice, and must not imply that an association shown by a model is causal. Its outputs are not calibrated personal probabilities, future-risk estimates, or referral/triage advice. The three modules are separate: each has its own target, supported inputs, dataset, preprocessing, model, evaluation, and limitations. The MVP does not combine their outputs into one overall health score. Technical evaluation details are available separately so they do not overwhelm the main user journey.
 
@@ -22,7 +22,7 @@ Arogya Dristhi should make its data provenance and evaluation visible, assess ea
 - Deliver a usable, plain-language prototype for individual users, with optional technical documentation for academic evaluators.
 - Cover cardiovascular, diabetes, and lifestyle domains with a clear, consistent basic workflow.
 - Use an actual trained ML model in every released prediction module, with a documented dataset and target.
-- Accept manual form entry and a constrained diagnostic-report upload flow in which users confirm values before prediction.
+- Accept manual entry and fictional demo presets, with a review step before prediction.
 - Provide understandable, per-prediction feature explanations and accessible model documentation.
 - Make each module's data, evaluation protocol, limitations, and intended use reproducible and inspectable.
 - Avoid overstating clinical readiness, accuracy, generalizability, or the meaning of explanations.
@@ -31,7 +31,7 @@ Arogya Dristhi should make its data provenance and evaluation visible, assess ea
 
 - Diagnosis, treatment recommendations, emergency triage, or replacement of professional medical care.
 - A unified cross-domain risk score or claims that the three module outputs are clinically integrated.
-- Autonomous interpretation of arbitrary report layouts, images, handwritten records, or unsupported lab fields.
+- Diagnostic report upload, extraction, and interpretation.
 - Live clinical deployment, electronic health record integration, clinician workflow integration, or prospective clinical validation.
 - Federated learning, differential privacy, machine unlearning, or a claim of regulatory/privacy certification.
 - A claim that this project establishes novel medical science or outperforms published models.
@@ -41,8 +41,8 @@ Arogya Dristhi should make its data provenance and evaluation visible, assess ea
 ### Individual user
 
 1. Selects a domain and reads what the estimate can and cannot tell them.
-2. Enters supported values manually or uploads a supported report.
-3. Reviews and edits extracted values, confirms them, and requests an estimate.
+2. Enters supported values manually or loads a fictional demo preset.
+3. Reviews and edits the values before requesting an estimate.
 4. Sees the output, the values used, explanatory factors, and limitations.
 
 ### Academic evaluator
@@ -91,13 +91,9 @@ The home screen explains the product's educational/research purpose, lets the us
 - Reject impossible or unsupported values with a correction message; do not silently coerce units or values.
 - Show a review summary before prediction.
 
-### FR-3: Diagnostic report upload
+### FR-3: Report upload (retired)
 
-- Accept only documented file types and supported, structured report layouts/fields in the MVP.
-- Extract candidate values only from supported content; show each value with its field name and unit for user review.
-- Require explicit user confirmation (and allow editing) before any extracted value reaches a model.
-- If a field is ambiguous, unsupported, missing, or has an uncertain unit, leave it unset and ask the user to enter/confirm it manually.
-- Do not infer diagnoses or clinical meaning from the whole report. No arbitrary-report OCR interpretation is in MVP scope.
+The MVP uses manual entry or fictional demo presets. It accepts no file uploads.
 
 ### FR-4: Prediction and result presentation
 
@@ -108,6 +104,14 @@ The home screen explains the product's educational/research purpose, lets the us
 - Show the exact input values used, the model output, an explanation, key limitations, and a clear non-diagnostic notice together.
 - Do not imply that a high/low estimate confirms or excludes disease. Do not provide treatment recommendations.
 - Handle missing/out-of-scope inputs by asking for correction or declining to estimate, rather than inventing a value.
+
+### Screening research preview
+
+Provide four separate research result cards for lab-defined diabetes, elevated blood pressure, study-defined sleep apnea, and the presence of at least one of these conditions. Run researchers’ registered candidates on fixed fictional profiles. Label experimental scores on a 0–100 scale. Show general, sourced screening information and the evidence or data needed for unavailable outputs. A future combined model requires participant-level outcomes for all three conditions on the same cohort. Presenting personal probabilities and model-triggered follow-up requires evaluation of calibration and decision thresholds in the intended population.
+
+### Screening next steps
+
+Offer an adult screening information check for Diabetes, Blood Pressure and Sleep Apnea. Use measured blood pressure, reported symptoms and published screening criteria. Show a combined next step with the greatest urgency and preserve each individual action. Show emergency guidance before submission. Keep the guidance separate from academic model scores and handle inputs temporarily.
 
 ### FR-5: Explanations
 
@@ -124,8 +128,8 @@ Provide an “About this model” view for each module with target, dataset, coh
 
 ### FR-7: Data handling
 
-- Minimize collection and retention of personal data and uploaded reports.
-- Do not retain uploaded reports or identifiable inputs beyond the active workflow by default. If persistence is later introduced, explain what is stored, for how long, and how users can delete it.
+- Minimize collection and retention of personal data.
+- Do not retain identifiable inputs beyond the active workflow by default. If persistence is later introduced, explain what is stored, for how long, and how users can delete it.
 - Do not send health data to external services in the MVP unless explicitly documented and required; any such integration requires a separate privacy review and clear user notice.
 - Do not claim HIPAA, GDPR, or other regulatory compliance without a documented assessment.
 
@@ -144,8 +148,8 @@ Provide an “About this model” view for each module with target, dataset, coh
 ## 9. Non-functional requirements
 
 - **Practicality:** A user can run the prototype locally using a documented Python environment and a small number of steps.
-- **Reliability:** Invalid input, unsupported files, unavailable model artifacts, and extraction failures produce understandable errors without fabricated results.
-- **Privacy:** Temporary report/input handling is minimized; the app clearly describes any persistence or external processing.
+- **Reliability:** Invalid input and unavailable model artifacts produce understandable errors without fabricated results.
+- **Privacy:** Temporary input handling is minimized; the app clearly describes any persistence or external processing.
 - **Usability:** Units and terms are understandable to a non-specialist; technical detail is available to evaluators without overwhelming the prediction flow.
 - **Accessibility:** Use readable contrast, keyboard-operable controls, descriptive labels, and text alternatives for charts.
 - **Reproducibility:** The same model version and input should produce the same output, subject to documented nondeterministic components.
@@ -160,7 +164,7 @@ The MVP is ready for academic demonstration only when all of the following are t
 - No combined health score is shown.
 - Every shown output names the target, displays the values actually used, and includes an appropriate model explanation and non-diagnostic limitation.
 - Any probability displayed has documented calibration evaluation; otherwise the display calls it a score/classification.
-- Uploaded report values are user-confirmed before prediction, and unsupported or uncertain values are not silently used.
+- Entered values are reviewed before prediction, and unsupported or uncertain values are not silently used.
 - Evaluators can inspect dataset provenance, split protocol, metrics, model version, explanation method, and known limitations for each active module.
 - The app does not represent paper-reported performance as an Arogya Dristhi result and makes no unsupported claim of clinical validation, broad generalizability, or regulatory compliance.
 
@@ -173,9 +177,8 @@ The MVP is ready for academic demonstration only when all of the following are t
 | Data leakage inflates results | Split first, fit all transformations inside training folds, audit feature/label provenance, and preserve an untouched test set. |
 | A model probability is poorly calibrated | Do not call the output a probability until calibration has been assessed; communicate uncertainty and limitations. |
 | Feature explanations are mistaken for causality | Label them as model-behavior explanations and avoid advice about changing features to alter risk. |
-| Report parsing produces wrong values or units | Limit supported formats, require review/edit/confirmation, and exclude uncertain fields. |
 | Users treat a research estimate as diagnosis | Keep intended-use language visible on input/result screens and avoid diagnosis/treatment language. |
-| Data handling expectations are unclear | Minimize retention, document local/session behavior, and do not claim compliance without review. Supabase Authentication is integrated exclusively for researcher identity and session access (email/password over HTTPS); health inputs, reports, predictions, and model explanations are never sent to Supabase or remote storage. |
+| Data handling expectations are unclear | Minimize retention, document local/session behavior, and do not claim compliance without review. Supabase Authentication is integrated exclusively for researcher identity and session access (email/password over HTTPS); health inputs, predictions, and model explanations are never sent to Supabase or remote storage. |
 
 ## 12. Release sequencing
 
@@ -183,16 +186,14 @@ The MVP is ready for academic demonstration only when all of the following are t
 
 - Streamlit interface with the three domain entry points.
 - Manual entry for supported features.
-- Structured/supported report upload with user-confirmed values.
 - Separate trained and versioned models for modules that pass their data/target gates.
 - SHAP explanations where compatible, evaluator-facing model cards, and transparent evaluation reporting.
 - Safe “in progress” state for any module that has not passed its evidence gate.
 
 ### Later, subject to evidence and review
 
-- OCR for a broader set of report formats and more automated field mapping.
 - External and prospective validation on representative populations.
-- User studies for explanation comprehension and report workflow usability.
+- User studies for explanation comprehension and input workflow usability.
 - Subgroup calibration/fairness analysis with suitable data.
 - Clinician workflow integration or multi-site deployment.
 - Federated learning, privacy-preserving training, or machine unlearning only with a concrete threat model, implementation, and evaluation.
@@ -202,7 +203,6 @@ The MVP is ready for academic demonstration only when all of the following are t
 - The literature set does not determine the final dataset, target definition, feature schema, model algorithm, or operating threshold for any module; these must be selected and justified during implementation.
 - A defensible lifestyle target and labeled dataset have not been identified by the supplied-paper review. The lifestyle ML module therefore remains gated.
 - The supplied literature review did not independently verify all paper metadata against publisher databases or reproduce reported results.
-- Supported diagnostic report templates, accepted file types, and extraction method remain implementation decisions. Arbitrary report OCR is outside MVP scope.
 - Hosting, persistence, authentication, and deployment environment have not been selected; the MVP assumes a practical local Streamlit prototype and must document any deviation.
 - Dataset licensing, privacy terms, and permission for redistribution must be checked for each chosen dataset before inclusion.
 

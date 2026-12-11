@@ -4,7 +4,7 @@
 
 Arogya Dristhi is an educational and academic research prototype for health-risk estimation.
 It has separate cardiovascular, diabetes, and lifestyle modules; it must not combine them into one score.
-Users enter supported values manually or review and confirm values extracted from supported reports.
+Users enter supported values manually or load fictional demo presets, then review them before prediction.
 Outputs explain model behavior and limitations; they are not diagnoses, treatment advice, or causal claims.
 This extracted demonstration uses a Streamlit client and a local Python/FastAPI service. Every displayed result is an **experimental academic-demo model score**, never a diagnosis, personal probability, future-risk estimate, treatment recommendation, or combined health score. The three modules remain independent.
 
@@ -31,8 +31,7 @@ Do not silently resolve conflicts by choosing a lower-priority document.
 - Handle loading, empty, validation, unavailable-model, and error states clearly.
 - Keep cardiovascular, diabetes, and lifestyle schemas, preprocessing, models, and results separate.
 - Validate user inputs against the active model's documented feature schema.
-- Keep report parsing local and require the user to review and confirm extracted values.
-- Keep user health inputs and uploaded reports temporary; do not log or persist them by default.
+- Keep user health inputs temporary; do not log or persist them by default.
 - Use only the colors, fonts, spacing, and component states defined in DESIGN.md.
 - Keep model outputs, probabilities, explanations, and limitations aligned with the model contract.
 - Make the app runnable after each implementation phase; missing evidence or artifacts must fail safely.

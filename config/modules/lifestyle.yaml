@@ -68,7 +68,7 @@ evaluations:
     metrics_notes: "Unweighted historical cohort metrics. At the descriptive 0.5 cutoff, the model identified 609 of 2,193 fair/poor responses. Internal held-out ROC-AUC was 0.7663 in 951 participants."
 release:
   latest_review_decision: approved
-  review_rationale: "Approved for local academic demonstration only. The outcome, source files, disjoint splits, model checksum and measured exploratory results were checked. Low recall, cross-cycle differences and lack of independently reproduced calibration limit interpretation."
+  review_rationale: "Approved for local academic demonstration only. A clean local rebuild matched the model checksum, splits, and reported metrics. Independent reproduction by someone outside the project is still pending."
   evidence_checklist:
     standalone_outcome_defined: true
     suitable_labeled_dataset: true

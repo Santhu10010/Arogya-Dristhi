@@ -31,6 +31,11 @@ sample of inputs from the final fitting partition, excluding participant IDs
 and the outcome. App inputs and scores are transient. Subgroup evidence,
 survey-design uncertainty and independent reproduction remain unavailable.
 
+**Local reproduction:** An isolated retraining run matched the registered
+artifact checksum, source hashes, split hash, cohort counts, measured metrics
+and reliability bins. See the [saved local rebuild](evidence/lifestyle_v3.0.0_local_rebuild.json).
+This was an internal project check, not independent reproduction.
+
 ## Historical sleep-status candidate (v1.1.0)
 
 The v1.1.0 pipeline is available only as a local academic demonstration of model behavior. External results show weak discrimination and an unfavorable recall/specificity tradeoff; the output is not a reliable individual estimate or health-risk score.
